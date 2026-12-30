@@ -201,6 +201,11 @@ impl Polpa {
         }
     }
 
+    fn ajuda(&self, s: &str) -> Vec<u8> {
+        let pasta = self.pasta.to_string_lossy().replace('&', "&amp;").replace('<', "&lt;");
+        s.replace("__VERSAO__", env!("CARGO_PKG_VERSION")).replace("__DADOS__", &pasta).into_bytes()
+    }
+
     fn atende(&self, app: &AppHandle, r: &Request<Vec<u8>>) -> Response<Vec<u8>> {
         let ok = |tipo: &str, b: Vec<u8>| Response::builder().header("Content-Type", tipo).header("Cache-Control", "no-store")
             .header("Content-Security-Policy", "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:").body(b).unwrap();
@@ -211,8 +216,8 @@ impl Polpa {
             "/fonte/familjen.woff2" => return ok("font/woff2", include_bytes!("../../fonte/fontes/familjen.woff2").to_vec()),
             "/fonte/literata.woff2" => return ok("font/woff2", include_bytes!("../../fonte/fontes/literata.woff2").to_vec()),
             "/fonte/literata-italico.woff2" => return ok("font/woff2", include_bytes!("../../fonte/fontes/literata-italico.woff2").to_vec()),
-            "/ajuda/pt" => return ok("text/html; charset=utf-8", include_str!("../ajuda/pt.html").replace("__VERSAO__", env!("CARGO_PKG_VERSION")).into_bytes()),
-            "/ajuda/en" => return ok("text/html; charset=utf-8", include_str!("../ajuda/en.html").replace("__VERSAO__", env!("CARGO_PKG_VERSION")).into_bytes()),
+            "/ajuda/pt" => return ok("text/html; charset=utf-8", self.ajuda(include_str!("../ajuda/pt.html"))),
+            "/ajuda/en" => return ok("text/html; charset=utf-8", self.ajuda(include_str!("../ajuda/en.html"))),
             "/licencas" => return ok("text/plain; charset=utf-8", include_bytes!("../licencas.txt").to_vec()),
             "/api/site" => match j["url"].as_str() { Some(u) if u.starts_with("https://") && abre(u.as_ref()).is_ok() => json!({"ok": true}), _ => json!({"erro": "abrir"}) },
             "/api/estado" => { let d = self.dados(); json!({"tokens": d.hist.resumo(), "dolar": d.dolar.json(), "nvidia": self.nv.json(), "itens": d.fila.iter().map(Item::json).collect::<Value>()}) }
@@ -239,7 +244,12 @@ impl Polpa {
                     let p = app.state::<Arc<Polpa>>().inner().clone();
                     if self.nv.comeca() { std::thread::spawn(move || p.instala_nvidia()); }
                 } else if self.nv.fase() == Fase::Baixando { self.nv.muda(Fase::Cancelando); } // quem baixa ve e apaga
-                else if !matches!(self.nv.fase(), Fase::Testando | Fase::Cancelando) { self.nv.remove(); }
+                else if !matches!(self.nv.fase(), Fase::Testando | Fase::Cancelando) {
+                    let mut d = self.dados();
+                    if !d.vivo() { para_worker(&mut d); } // solta as bibliotecas
+                    drop(d);
+                    self.nv.remove();
+                }
                 json!({"ok": true})
             }
             "/api/parar" => { self.dados().fila.iter_mut().filter(|t| t.estado == Fila).for_each(|t| t.estado = Cancelado); json!({"ok": true}) }

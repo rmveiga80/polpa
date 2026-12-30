@@ -7,7 +7,7 @@ license = "Apache-2.0"
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
-docling = { version = "=2.127.1", default-features = false, features = ["preserve-order", "pdf", "ort-load-dynamic", "cuda"] }
+docling = { version = "=2.127.1", default-features = false, features = ["preserve-order", "pdf", "ort-load-dynamic"] }
 percent-encoding = "2"
 serde_json = "1"
 tauri = { version = "2.13", features = ["custom-protocol"] }
@@ -16,6 +16,13 @@ tauri-plugin-single-instance = "2"
 sha2 = "0.10"
 ureq = { version = "3", features = ["platform-verifier"] }
 zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+docling = { version = "=2.127.1", default-features = false, features = ["cuda"] }
+
+[target.'cfg(windows)'.dependencies]
+docling = { version = "=2.127.1", default-features = false, features = ["directml"] }
+winreg = "0.56.0"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

@@ -1,0 +1,82 @@
+# Monta e testa os instaladores de Windows e Mac. Roda so quando alguem pede ou quando rust/ muda em um ramo de teste.
+name: instaladores
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: read
+jobs:
+  monta:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/target
+          key: ${{ matrix.os }}-${{ hashFiles('rust/Cargo.lock') }}
+          restore-keys: ${{ matrix.os }}-
+      - run: ./baixa-modelos.sh
+      - name: bibliotecas do Visual C++, para o ONNX Runtime
+        if: runner.os == 'Windows'
+        run: |
+          mkdir -p vcredist
+          D=$(ls -d "/c/Program Files/Microsoft Visual Studio/"*/*/VC/Redist/MSVC/*/x64/*.CRT | tail -1)
+          cp "$D"/{msvcp140,msvcp140_1,vcruntime140,vcruntime140_1}.dll vcredist/
+      - run: cargo test --release
+      - run: npx --yes @tauri-apps/cli@2 build
+      - name: instala e converte
+        run: |
+          curl -fsSL -o t.docx https://raw.githubusercontent.com/docling-project/docling.rs/HEAD/tests/data/docx/sources/word_sample.docx
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -Command "Start-Process -Wait (Get-ChildItem target/release/bundle/nsis/*.exe).FullName -ArgumentList '/S'"
+            A="$(cygpath "$LOCALAPPDATA")/Polpa"; P="$A/polpa.exe"; R="$A"
+          else
+            hdiutil attach -quiet -mountpoint /tmp/dmg target/release/bundle/dmg/*.dmg
+            cp -R /tmp/dmg/Polpa.app /Applications/; hdiutil detach -quiet /tmp/dmg
+            codesign --verify --deep --strict -v /Applications/Polpa.app
+            P=/Applications/Polpa.app/Contents/MacOS/polpa; R=/Applications/Polpa.app/Contents/Resources
+          fi
+          ls -la "$R"
+          (cd / && python "$GITHUB_WORKSPACE/rust/testa-worker.py" "$P" "$R" "$GITHUB_WORKSPACE/rust/teste.pdf" "$GITHUB_WORKSPACE/rust/t.docx")
+          echo "P=$P" >> "$GITHUB_ENV"; echo "R=$R" >> "$GITHUB_ENV"
+      - name: abre a janela
+        run: |
+          "$P" > janela.log 2>&1 &
+          sleep 15
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -Command "Add-Type -A System.Windows.Forms,System.Drawing; \$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object Drawing.Bitmap \$b.Width,\$b.Height; [Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('tela.png'); (Get-Process polpa).MainWindowTitle"
+          else
+            screencapture -x tela.png || true; pgrep -l polpa
+          fi
+          cat janela.log
+      - name: complemento, ate onde da sem uma placa
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        run: |
+          export POLPA_PASTA="$(cygpath -w "$RUNNER_TEMP/nv")"
+          cargo test --release -- --ignored
+          ls -la "$RUNNER_TEMP/nv"
+          export DOCLING_RS_EP=directml POLPA_DLLS="$POLPA_PASTA" ORT_DYLIB_PATH="$POLPA_PASTA\\onnxruntime.dll" DOCLING_LAYOUT_ONNX="$POLPA_PASTA\\layout_heron.onnx"
+          python testa-worker.py "$P" "$R" teste.pdf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polpa-${{ runner.os }}
+          retention-days: 1
+          compression-level: 0
+          path: |
+            rust/tela.png
+            rust/target/release/bundle/nsis/*.exe
+            rust/target/release/bundle/dmg/*.dmg

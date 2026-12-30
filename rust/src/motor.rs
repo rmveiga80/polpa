@@ -9,7 +9,21 @@ fn diz(v: Value) {
     let _ = writeln!(s, "{v}").and_then(|_| s.flush());
 }
 
+/// O Windows tem um DirectML antigo proprio; o do complemento precisa vir antes.
+#[cfg(windows)]
+fn usa_dlls_do_complemento() {
+    use std::os::windows::ffi::OsStrExt;
+    #[link(name = "kernel32")]
+    unsafe extern "system" { fn SetDllDirectoryW(pasta: *const u16) -> i32; }
+    if let Some(p) = std::env::var_os("POLPA_DLLS") {
+        let p: Vec<u16> = p.encode_wide().chain([0]).collect();
+        unsafe { SetDllDirectoryW(p.as_ptr()); }
+    }
+}
+
 pub fn worker() {
+    #[cfg(windows)]
+    usa_dlls_do_complemento();
     let mut pronto: Option<(String, DocumentConverter)> = None; // os modelos ficam carregados entre um arquivo e outro
     for l in std::io::stdin().lock().lines().map_while(Result::ok) {
         let t: Value = serde_json::from_str(&l).unwrap_or_default();

@@ -24,9 +24,9 @@
 
 <h3 id="a-nvidia">NVIDIA card</h3>
 <p>Polpa works well without a graphics card. If the computer has an NVIDIA card, the main screen offers an <strong>optional add-on</strong> that hands part of the PDF work to it. It helps most with many files in a row. A single file may even take longer, because the card needs time to start. DOCX and EPUB do not change.</p>
-<ul><li>It is a 2.2 GB download and takes about 3.2 GB on disk, in <strong>~/.local/share/polpa/nvidia</strong>.</li><li>It works on Linux, from the GTX 900 series on, with driver 525 or newer.</li><li>After the download, Polpa tests the card and only turns it on if it responds. If it fails on a file, the processor takes over.</li><li><strong>Remove add-on</strong> deletes everything and goes back to normal.</li></ul>
-<p>If the card does not show on the main screen, install the recommended driver (on Linux Mint, in <strong>Driver Manager</strong>), restart the computer and open Polpa again.</p>
-<p>The add-on is not part of Polpa and is not free software. It downloads from PyPI, where NVIDIA and Microsoft publish these libraries, and from the docling.rs GitHub page. By downloading it, you accept NVIDIA's licenses for <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> and <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a>.</p>
+<ul><li>On Linux it is a 2.2 GB download and takes 3.2 GB on disk. It works from the GTX 900 series on, with driver 525 or newer.</li><li>On Windows it is a 390 MB download and takes 210 MB on disk, because it uses DirectML, from Microsoft.</li><li>Macs with Apple chips have no NVIDIA card, and Polpa uses the processor.</li><li>After the download, Polpa tests the card and only turns it on if it responds. If it fails on a file, the processor takes over.</li><li><strong>Remove add-on</strong> deletes everything and goes back to normal.</li></ul>
+<p>If the card does not show on the main screen, install the recommended driver (on Linux Mint, in <strong>Driver Manager</strong>; on Windows, through <strong>Windows Update</strong> or the NVIDIA website), restart the computer and open Polpa again.</p>
+<p>The add-on is not part of Polpa and is not free software. It downloads from PyPI or NuGet, where NVIDIA and Microsoft publish these libraries, and from the docling.rs GitHub page. On Windows, by downloading it, you accept Microsoft's license for <a href="https://www.nuget.org/packages/Microsoft.AI.DirectML/">DirectML</a>. On Linux, NVIDIA's licenses for <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> and <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a>.</p>
 
 <h3 id="a-tokens">Tokens saved</h3>
 <p>When Claude receives a PDF, it reads the text and also an image of every page. Markdown does without the image, at about 1,560 tokens. That is the sum shown, an estimate for each time you use the text instead of the PDF.</p>
@@ -35,10 +35,10 @@
 
 <h3 id="a-privado">Privacy</h3>
 <p>No document leaves this computer, and conversion works offline. Polpa only goes online to look up the dollar rate at the Central Bank of Brazil, sending nothing of yours, and to download the NVIDIA add-on if you ask for it.</p>
-<p>It keeps the name, size and page count of converted files for the history. On Linux this is in <strong>~/.local/share/polpa</strong>; deleting <strong>historico_tokens.jsonl</strong> resets the total.</p>
+<p>It keeps the name, size and page count of converted files for the history. On this computer, it is in <strong>__DADOS__</strong>; deleting <strong>historico_tokens.jsonl</strong> resets the total.</p>
 
 <h3 id="a-problemas">Common problems</h3>
-<table><tr><th>Message</th><th>What to do</th></tr><tr><td>The PDF has a password</td><td>Open it in a PDF reader, save a copy without the password and convert the copy.</td></tr><tr><td>No text found</td><td>Choose <strong>Force OCR on everything</strong> and try again.</td></tr><tr><td>This EPUB is copy-protected (DRM)</td><td>The store locked the text, and Polpa does not remove the protection.</td></tr><tr><td>Conversion failed</td><td>Try again. If it repeats, close other programs, as memory may be short. The error log is in <strong>~/.local/share/polpa/polpa.log</strong>.</td></tr><tr><td>The text comes out scrambled</td><td>The PDF has a faulty font. Use <strong>Force OCR on everything</strong>.</td></tr></table>
+<table><tr><th>Message</th><th>What to do</th></tr><tr><td>The PDF has a password</td><td>Open it in a PDF reader, save a copy without the password and convert the copy.</td></tr><tr><td>No text found</td><td>Choose <strong>Force OCR on everything</strong> and try again.</td></tr><tr><td>This EPUB is copy-protected (DRM)</td><td>The store locked the text, and Polpa does not remove the protection.</td></tr><tr><td>Conversion failed</td><td>Try again. If it repeats, close other programs, as memory may be short. The error log is in <strong>polpa.log</strong>, in the folder <strong>__DADOS__</strong>.</td></tr><tr><td>The text comes out scrambled</td><td>The PDF has a faulty font. Use <strong>Force OCR on everything</strong>.</td></tr></table>
 
 <h3 id="a-licencas">Licenses and credits</h3>
 <p><strong>Polpa is based on Docling and docling.rs.</strong> They are what reads and converts the documents. Polpa is an independent project, not affiliated with IBM, the Docling Project or Anthropic.</p>
@@ -50,9 +50,11 @@
 <tr><td><a href="https://huggingface.co/docling-project/docling-models">Table model, TableFormer</a></td><td>Docling Project</td><td>CDLA-Permissive 2.0 and Apache 2.0</td></tr>
 <tr><td>OCR models, PP-OCRv6</td><td><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a> and <a href="https://github.com/RapidAI/RapidOCR">RapidOCR</a></td><td>Apache 2.0</td></tr>
 <tr><td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td><td>Microsoft</td><td>MIT</td></tr>
+<tr><td>Visual C++ libraries, Windows only</td><td>Microsoft</td><td>Visual Studio license, which allows distributing them</td></tr>
 <tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a>, the window</td><td>Tauri Programme</td><td>MIT or Apache 2.0</td></tr>
 <tr><td>Familjen Grotesk and Literata typefaces</td><td>Their authors, named in the license</td><td>SIL OFL 1.1</td></tr>
 <tr><td>NVIDIA add-on, optional and downloaded separately: <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> and <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a></td><td>NVIDIA</td><td>NVIDIA's own licenses, not free software</td></tr>
+<tr><td>Add-on on Windows: <a href="https://www.nuget.org/packages/Microsoft.AI.DirectML/">DirectML</a></td><td>Microsoft</td><td>Microsoft's own license, not free software</td></tr>
 <tr><td>Other Rust libraries</td><td>Named in the full texts</td><td>MIT, Apache 2.0, BSD, MPL 2.0 and other free licenses</td></tr></table>
 <p>Under Polpa's license, anyone may use, copy, change and distribute the program, even for sale, as long as the license notices are kept. It comes without warranty. The license does not grant the right to use the Polpa name and logo as the brand of another product.</p>
 <p>Polpa only converts. Rights to the books and documents remain with their authors.</p>

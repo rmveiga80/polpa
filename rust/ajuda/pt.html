@@ -24,9 +24,9 @@
 
 <h3 id="a-nvidia">Placa NVIDIA</h3>
 <p>O Polpa funciona bem sem placa de vídeo. Se o computador tem uma placa NVIDIA, a tela oferece um <strong>complemento opcional</strong> que passa parte do trabalho dos PDFs para ela. Ele ajuda mais em muitos arquivos seguidos. Em um arquivo só, pode até demorar mais, porque a placa leva um tempo para começar. DOCX e EPUB não mudam.</p>
-<ul><li>São 2,2 GB para baixar e cerca de 3,2 GB no disco, em <strong>~/.local/share/polpa/nvidia</strong>.</li><li>Funciona no Linux, da GTX 900 em diante, com o driver 525 ou mais novo.</li><li>Depois de baixar, o Polpa testa a placa e só a liga se ela responder. Se ela falhar em um arquivo, o processador assume.</li><li><strong>Remover complemento</strong> apaga tudo e volta ao normal.</li></ul>
-<p>Se a placa não aparece na tela, instale o driver recomendado (no Linux Mint, em <strong>Gerenciador de Drivers</strong>), reinicie o computador e abra o Polpa de novo.</p>
-<p>O complemento não faz parte do Polpa e não é software livre. O download vem do PyPI, onde a NVIDIA e a Microsoft publicam essas bibliotecas, e do GitHub do docling.rs. Ao baixar, você aceita as licenças da NVIDIA para o <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> e para o <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a>.</p>
+<ul><li>No Linux, são 2,2 GB para baixar e 3,2 GB no disco. Funciona da GTX 900 em diante, com o driver 525 ou mais novo.</li><li>No Windows, são 390 MB para baixar e 210 MB no disco, porque ele usa o DirectML, da Microsoft.</li><li>Os Macs com chip Apple não têm placa NVIDIA, e o Polpa usa o processador.</li><li>Depois de baixar, o Polpa testa a placa e só a liga se ela responder. Se ela falhar em um arquivo, o processador assume.</li><li><strong>Remover complemento</strong> apaga tudo e volta ao normal.</li></ul>
+<p>Se a placa não aparece na tela, instale o driver recomendado (no Linux Mint, em <strong>Gerenciador de Drivers</strong>; no Windows, pelo <strong>Windows Update</strong> ou pelo site da NVIDIA), reinicie o computador e abra o Polpa de novo.</p>
+<p>O complemento não faz parte do Polpa e não é software livre. O download vem do PyPI ou do NuGet, onde a NVIDIA e a Microsoft publicam essas bibliotecas, e do GitHub do docling.rs. No Windows, ao baixar, você aceita a licença da Microsoft para o <a href="https://www.nuget.org/packages/Microsoft.AI.DirectML/">DirectML</a>. No Linux, as licenças da NVIDIA para o <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> e para o <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a>.</p>
 
 <h3 id="a-tokens">Tokens poupados</h3>
 <p>Ao receber um PDF, o Claude lê o texto e também uma imagem de cada página. O Markdown dispensa a imagem, de cerca de 1.560 tokens. É essa a conta, uma estimativa por vez que você usa o texto no lugar do PDF.</p>
@@ -35,10 +35,10 @@
 
 <h3 id="a-privado">Privacidade</h3>
 <p>Nenhum documento sai do computador, e a conversão funciona sem internet. O Polpa só se conecta para consultar a cotação do dólar no Banco Central, sem enviar nada seu, e para baixar o complemento NVIDIA, se você pedir.</p>
-<p>Ele guarda o nome, o tamanho e a quantidade de páginas dos arquivos convertidos, para o histórico. No Linux, isso fica em <strong>~/.local/share/polpa</strong>; apagar o arquivo <strong>historico_tokens.jsonl</strong> zera a soma.</p>
+<p>Ele guarda o nome, o tamanho e a quantidade de páginas dos arquivos convertidos, para o histórico. Neste computador, isso fica em <strong>__DADOS__</strong>; apagar o arquivo <strong>historico_tokens.jsonl</strong> zera a soma.</p>
 
 <h3 id="a-problemas">Problemas comuns</h3>
-<table><tr><th>Mensagem</th><th>O que fazer</th></tr><tr><td>O PDF tem senha</td><td>Abra no leitor de PDF, salve uma cópia sem senha e converta a cópia.</td></tr><tr><td>Nenhum texto encontrado</td><td>Escolha <strong>Forçar OCR em tudo</strong> e tente de novo.</td></tr><tr><td>Este EPUB tem proteção (DRM)</td><td>O texto está bloqueado pela loja, e o Polpa não remove a proteção.</td></tr><tr><td>A conversão falhou</td><td>Tente de novo. Se repetir, feche outros programas, porque pode faltar memória. O registro do erro fica em <strong>~/.local/share/polpa/polpa.log</strong>.</td></tr><tr><td>O texto sai embaralhado</td><td>A fonte do PDF está com defeito. Use <strong>Forçar OCR em tudo</strong>.</td></tr></table>
+<table><tr><th>Mensagem</th><th>O que fazer</th></tr><tr><td>O PDF tem senha</td><td>Abra no leitor de PDF, salve uma cópia sem senha e converta a cópia.</td></tr><tr><td>Nenhum texto encontrado</td><td>Escolha <strong>Forçar OCR em tudo</strong> e tente de novo.</td></tr><tr><td>Este EPUB tem proteção (DRM)</td><td>O texto está bloqueado pela loja, e o Polpa não remove a proteção.</td></tr><tr><td>A conversão falhou</td><td>Tente de novo. Se repetir, feche outros programas, porque pode faltar memória. O registro do erro fica em <strong>polpa.log</strong>, na pasta <strong>__DADOS__</strong>.</td></tr><tr><td>O texto sai embaralhado</td><td>A fonte do PDF está com defeito. Use <strong>Forçar OCR em tudo</strong>.</td></tr></table>
 
 <h3 id="a-licencas">Licenças e créditos</h3>
 <p><strong>O Polpa é baseado no Docling e no docling.rs.</strong> São eles que leem e convertem os documentos. O Polpa é um projeto independente, sem vínculo com a IBM, o Docling Project ou a Anthropic.</p>
@@ -50,9 +50,11 @@
 <tr><td><a href="https://huggingface.co/docling-project/docling-models">Modelo de tabelas, TableFormer</a></td><td>Docling Project</td><td>CDLA-Permissive 2.0 e Apache 2.0</td></tr>
 <tr><td>Modelos de OCR, PP-OCRv6</td><td><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a> e <a href="https://github.com/RapidAI/RapidOCR">RapidOCR</a></td><td>Apache 2.0</td></tr>
 <tr><td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td><td>Microsoft</td><td>MIT</td></tr>
+<tr><td>Bibliotecas do Visual C++, só no Windows</td><td>Microsoft</td><td>Licença do Visual Studio, que permite distribuí-las</td></tr>
 <tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a>, a janela</td><td>Tauri Programme</td><td>MIT ou Apache 2.0</td></tr>
 <tr><td>Fontes Familjen Grotesk e Literata</td><td>Seus autores, citados na licença</td><td>SIL OFL 1.1</td></tr>
 <tr><td>Complemento NVIDIA, opcional e baixado à parte: <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> e <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a></td><td>NVIDIA</td><td>Licenças próprias da NVIDIA, não livres</td></tr>
+<tr><td>Complemento no Windows: <a href="https://www.nuget.org/packages/Microsoft.AI.DirectML/">DirectML</a></td><td>Microsoft</td><td>Licença própria da Microsoft, não livre</td></tr>
 <tr><td>Demais bibliotecas em Rust</td><td>Citadas nos textos completos</td><td>MIT, Apache 2.0, BSD, MPL 2.0 e outras livres</td></tr></table>
 <p>Na licença do Polpa, qualquer pessoa pode usar, copiar, mudar e distribuir o programa, inclusive para vender, desde que mantenha os avisos de licença. Ele é oferecido sem garantia. A licença não dá direito de usar o nome Polpa e a logomarca como marca de outro produto.</p>
 <p>O Polpa só converte. Os direitos sobre os livros e documentos continuam sendo de seus autores.</p>

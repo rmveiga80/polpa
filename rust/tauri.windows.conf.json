@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "targets": ["nsis"],
+    "resources": { "modelos/": ".models/", "vcredist/": "./" },
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["PortugueseBR", "English"], "displayLanguageSelector": false } }
+  }
+}
