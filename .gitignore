@@ -1,0 +1,13 @@
+__pycache__/
+*.log
+*.parcial
+# instalacao, modelos e biblioteca pessoal nunca vao para o GitHub
+venv/
+cache/
+CONVERTIDOS/
+historico_tokens.jsonl
+cotacao.json
+TEXTOS*/
+*.pdf
+*.epub
+*.docx
