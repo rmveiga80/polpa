@@ -1,0 +1,55 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 792 >>
+stream
+BT /F1 20 Tf 72 740 Td (Polpa: teste da placa) Tj ET
+BT /F1 11 Tf 72 700 Td (Esta pagina confere se a placa NVIDIA converte texto e tabela.) Tj ET
+0.8 w
+72 660 m 432 660 l S
+72 636 m 432 636 l S
+72 612 m 432 612 l S
+72 588 m 432 588 l S
+72 564 m 432 564 l S
+72 660 m 72 564 l S
+192 660 m 192 564 l S
+312 660 m 312 564 l S
+432 660 m 432 564 l S
+BT /F1 11 Tf 80 644 Td (Item) Tj ET
+BT /F1 11 Tf 200 644 Td (Quantidade) Tj ET
+BT /F1 11 Tf 320 644 Td (Valor) Tj ET
+BT /F1 11 Tf 80 620 Td (Papel) Tj ET
+BT /F1 11 Tf 200 620 Td (120) Tj ET
+BT /F1 11 Tf 320 620 Td (35,90) Tj ET
+BT /F1 11 Tf 80 596 Td (Tinta) Tj ET
+BT /F1 11 Tf 200 596 Td (4) Tj ET
+BT /F1 11 Tf 320 596 Td (18,50) Tj ET
+BT /F1 11 Tf 80 572 Td (Caneta) Tj ET
+BT /F1 11 Tf 200 572 Td (30) Tj ET
+BT /F1 11 Tf 320 572 Td (60,00) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001083 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1153
+%%EOF
