@@ -1,7 +1,8 @@
-# Monta e testa os instaladores de Windows e Mac. Roda so quando alguem pede ou quando rust/ muda em um ramo de teste.
+# Monta e testa os instaladores de Linux, Windows e Mac. Roda quando alguem pede, em um ramo de teste e antes de publicar (publicar.yml).
 name: instaladores
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches: ["claude/**"]
 permissions:
@@ -11,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15]
+        os: [ubuntu-24.04, windows-latest, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
@@ -30,6 +31,9 @@ jobs:
           key: ${{ matrix.os }}-${{ hashFiles('rust/Cargo.lock') }}
           restore-keys: ${{ matrix.os }}-
       - run: ./baixa-modelos.sh
+      - name: bibliotecas da janela e tela virtual
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq libwebkit2gtk-4.1-dev librsvg2-dev xvfb scrot
       - name: bibliotecas do Visual C++, para o ONNX Runtime
         if: runner.os == 'Windows'
         run: |
@@ -37,13 +41,19 @@ jobs:
           D=$(ls -d "/c/Program Files/Microsoft Visual Studio/"*/*/VC/Redist/MSVC/*/x64/*.CRT | tail -1)
           cp "$D"/{msvcp140,msvcp140_1,vcruntime140,vcruntime140_1}.dll vcredist/
       - run: cargo test --release
-      - run: rm -rf target/release/bundle && npx --yes @tauri-apps/cli@2 build
+      - name: monta o instalador
+        run: |
+          rm -rf target/release/bundle target/*.deb
+          if [ "$RUNNER_OS" = Linux ]; then ./monta-deb.sh; else npx --yes @tauri-apps/cli@2 build; fi
       - name: instala e converte
         run: |
           curl -fsSL -o t.docx https://raw.githubusercontent.com/docling-project/docling.rs/HEAD/tests/data/docx/sources/word_sample.docx
           if [ "$RUNNER_OS" = Windows ]; then
             powershell -Command "Start-Process -Wait (Get-ChildItem target/release/bundle/nsis/*.exe).FullName -ArgumentList '/S'"
             A="$(cygpath "$LOCALAPPDATA")/Polpa"; P="$A/polpa.exe"; R="$A"
+          elif [ "$RUNNER_OS" = Linux ]; then
+            sudo apt-get install -yq ./target/polpa_*.deb
+            P=/usr/bin/polpa; R=/usr/lib/Polpa
           else
             hdiutil attach -quiet -mountpoint /tmp/dmg target/release/bundle/dmg/*.dmg
             cp -R /tmp/dmg/Polpa.app /Applications/; hdiutil detach -quiet /tmp/dmg
@@ -55,10 +65,12 @@ jobs:
           echo "P=$P" >> "$GITHUB_ENV"; echo "R=$R" >> "$GITHUB_ENV"
       - name: abre a janela
         run: |
+          if [ "$RUNNER_OS" = Linux ]; then export DISPLAY=:99; Xvfb :99 -screen 0 1400x1000x24 & sleep 2; fi
           "$P" > janela.log 2>&1 &
           sleep 15
           if [ "$RUNNER_OS" = Windows ]; then
             powershell -Command "Add-Type -A System.Windows.Forms,System.Drawing; \$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object Drawing.Bitmap \$b.Width,\$b.Height; [Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('tela.png'); (Get-Process polpa).MainWindowTitle"
+          elif [ "$RUNNER_OS" = Linux ]; then scrot tela.png
           else
             screencapture -x tela.png || true; pgrep -l polpa
           fi
@@ -81,9 +93,11 @@ jobs:
         if: always()
         with:
           name: polpa-${{ runner.os }}
+          if-no-files-found: error
           retention-days: 14
           compression-level: 0
           path: |
             rust/tela.png
+            rust/target/*.deb
             rust/target/release/bundle/nsis/*.exe
             rust/target/release/bundle/dmg/*.dmg

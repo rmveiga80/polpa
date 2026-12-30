@@ -67,7 +67,7 @@ git clone https://github.com/rmveiga80/polpa
 polpa/rust/monta-deb.sh   # gera o .deb em polpa/rust/target
 ```
 
-Os instaladores de Windows e Mac são montados e testados pelo GitHub, na ação [instaladores](.github/workflows/instaladores.yml).
+Os três instaladores são montados e testados pelo GitHub, na ação [instaladores](.github/workflows/instaladores.yml), e publicados pela ação [publicar](.github/workflows/publicar.yml), que só roda quando alguém pede.
 
 ```
 rust/         programa, tela, ajuda, fontes e licenças

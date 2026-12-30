@@ -1,0 +1,40 @@
+# Publica uma versao nova em Releases. So roda quando alguem pede: em Actions, "publicar", "Run workflow".
+# Antes: mudar a versao no rust/Cargo.toml e revisar .github/notas-da-versao.md
+name: publicar
+on:
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: Marcar como versão de teste
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  instaladores:
+    uses: ./.github/workflows/instaladores.yml
+  publica:
+    needs: instaladores
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # so esta etapa pode criar a versao
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TESTE: ${{ inputs.teste }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: baixados
+          merge-multiple: true
+          pattern: polpa-*
+      - run: |
+          V=$(sed -n 's/^version = "\(.*\)"/\1/p' rust/Cargo.toml | head -1)
+          mkdir prontos; find baixados -type f \( -name "polpa_${V}_amd64.deb" -o -name "Polpa_${V}_x64-setup.exe" -o -name "Polpa_${V}_aarch64.dmg" \) -exec mv {} prontos/ \;
+          ls -la prontos; [ "$(ls prontos | wc -l)" = 3 ]
+          (cd prontos && sha256sum *)
+          sed -i "s/VERSAO/$V/g" .github/notas-da-versao.md
+          T="Polpa $V"; [ "$TESTE" = true ] && T="$T (teste)"
+          # falha se a versao ja existir: nunca troca um arquivo publicado
+          gh release create "v$V" prontos/* --target "$GITHUB_SHA" --title "$T" --prerelease="$TESTE" --notes-file .github/notas-da-versao.md
