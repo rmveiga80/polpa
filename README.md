@@ -23,7 +23,19 @@ The app does something similar to documents. A PDF carries page images and forma
 
 There is a pun, too. In much of Brazil, *polpa* sounds just like *poupa*, "it saves". Less peel, fewer tokens.
 
-> **Em desenvolvimento:** os instaladores para Linux, Windows e Mac ainda estão sendo feitos. Por enquanto, a instalação é a descrita abaixo, só para Linux.
+## A versão nova, em Rust
+
+O Polpa está sendo refeito em Rust, na pasta [rust](rust/): um instalador só, sem Python e sem baixar nada depois, com os modelos incluídos. O pacote `.deb` para Linux já pode ser montado; Windows 11 e Mac (M1 ou mais novo) vêm em seguida.
+
+```bash
+sudo apt install libwebkit2gtk-4.1-dev librsvg2-dev   # além do Rust e do Node
+git clone https://github.com/rmveiga80/polpa
+polpa/rust/monta-deb.sh   # gera polpa/rust/target/polpa_0.1.0_amd64.deb
+```
+
+Nessa versão, os textos ficam sempre ao lado do original (pasta vira "nome - MD"), e a ajuda completa, com as licenças, está no botão **Ajuda**. A lista das bibliotecas usadas e seus textos de licença está em [rust/licencas.txt](rust/licencas.txt).
+
+O restante desta página descreve a versão atual, em Python.
 
 ## Instalar (Linux)
 
@@ -72,6 +84,7 @@ requirements.txt        versões usadas
 versoes-testadas.txt    todas as dependências do teste
 montar.py               junta fonte/ em pdf_para_md.py
 fonte/                  código, página e fontes; edite aqui
+rust/                   versão nova, em Rust
 marca/                  logomarca do Polpa em SVG
 original/docling        código oficial do Docling, na versão usada
 ORIGENS.md              origem e licença de cada componente

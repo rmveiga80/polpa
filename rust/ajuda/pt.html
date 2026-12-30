@@ -1,0 +1,57 @@
+<nav aria-label="Assuntos da ajuda"><a href="#a-comeco">Como começar</a><a href="#a-pasta">Onde ficam os textos</a><a href="#a-ocr">PDFs escaneados</a><a href="#a-qualidade">Tabelas e qualidade</a><a href="#a-fila">Fila e demora</a><a href="#a-tokens">Tokens poupados</a><a href="#a-privado">Privacidade</a><a href="#a-problemas">Problemas comuns</a><a href="#a-licencas">Licenças e créditos</a><a href="#a-sobre">Sobre</a></nav>
+<article>
+<h2>Ajuda</h2>
+<p>O Polpa transforma PDF, DOCX e EPUB em Markdown, um texto simples que o Claude e outras IAs leem gastando menos tokens. Tudo acontece neste computador.</p>
+
+<h3 id="a-comeco">Como começar</h3>
+<ol><li>Arraste arquivos ou uma pasta inteira para a janela. Se preferir, use <strong>Escolher arquivos</strong> ou <strong>Escolher pasta</strong>, ou cole um caminho e clique em <strong>Converter</strong>.</li><li>Espere o arquivo aparecer em <strong>Prontos</strong>.</li><li>Clique em <strong>Ler</strong> para conferir, em <strong>Copiar</strong> para colar na conversa com a IA, ou em <strong>Abrir pasta</strong> para usar o arquivo .md.</li></ol>
+
+<h3 id="a-pasta">Onde ficam os textos</h3>
+<table><tr><th>O que você converte</th><th>Onde o texto fica</th></tr><tr><td>Um arquivo</td><td>Ao lado do original, com o mesmo nome e final .md</td></tr><tr><td>Uma pasta</td><td>Em outra pasta ao lado, com “ - MD” no nome e as mesmas subpastas</td></tr><tr><td>Algo em um lugar protegido</td><td>Na pasta Polpa, dentro da sua pasta pessoal</td></tr></table>
+<p>O original nunca é alterado. Se já existir um texto com o mesmo nome, o novo ganha um número. Ao converter a mesma pasta de novo, só entra o que falta.</p>
+
+<h3 id="a-ocr">PDFs escaneados</h3>
+<p>Quando a página é uma foto, o Polpa lê as letras da imagem, o que se chama OCR. Em <strong>PDFs escaneados</strong>, você escolhe:</p>
+<ul><li><strong>Detectar sozinho:</strong> usa OCR só onde falta texto. Serve para quase tudo.</li><li><strong>Nunca usar OCR:</strong> mais rápido, mas páginas escaneadas saem vazias.</li><li><strong>Forçar OCR em tudo:</strong> para PDFs cujo texto sai embaralhado ou com símbolos estranhos. Demora mais.</li></ul>
+
+<h3 id="a-qualidade">Tabelas e qualidade</h3>
+<p>O Polpa reconhece títulos, listas, colunas e tabelas. Ainda assim, confira valores e quantidades com o original. Os casos mais difíceis são tabelas escaneadas sem linhas, páginas tortas ou manchadas e letra de mão.</p>
+<p>As imagens não entram no texto. No lugar de cada uma fica uma marca.</p>
+
+<h3 id="a-fila">Fila e demora</h3>
+<p>Os arquivos são convertidos um por vez. O tempo depende do computador e do conteúdo, e páginas com muitas tabelas ou escaneadas demoram mais.</p>
+<ul><li><strong>Cancelar</strong> interrompe o arquivo na hora, e <strong>Tentar de novo</strong> recomeça.</li><li><strong>Esvaziar fila</strong> tira o que ainda não começou.</li><li>Na primeira conversão, o Polpa carrega os modelos e usa mais de 1 GB de memória. Ele a libera depois de 10 minutos parado.</li></ul>
+
+<h3 id="a-tokens">Tokens poupados</h3>
+<p>Ao receber um PDF, o Claude lê o texto e também uma imagem de cada página. O Markdown dispensa a imagem, de cerca de 1.560 tokens. É essa a conta, uma estimativa por vez que você usa o texto no lugar do PDF.</p>
+<ul><li>Nos escaneados, o texto lido é descontado.</li><li>DOCX e EPUB não somam, porque já iriam só como texto.</li><li>No total de sempre, cada arquivo conta uma vez.</li></ul>
+<p>O valor em dinheiro usa o preço de entrada da API do Claude para o modelo escolhido, consultado em 30/12/2026. Em reais, vale o dólar do dia no Banco Central, ou o que você digitar. Quem assina o Claude não paga por token: a economia vira mais uso, não dinheiro.</p>
+
+<h3 id="a-privado">Privacidade</h3>
+<p>Nenhum documento sai do computador, e a conversão funciona sem internet. O Polpa só se conecta para consultar a cotação do dólar no Banco Central, sem enviar nada seu.</p>
+<p>Ele guarda o nome, o tamanho e a quantidade de páginas dos arquivos convertidos, para o histórico. No Linux, isso fica em <strong>~/.local/share/polpa</strong>; apagar o arquivo <strong>historico_tokens.jsonl</strong> zera a soma.</p>
+
+<h3 id="a-problemas">Problemas comuns</h3>
+<table><tr><th>Mensagem</th><th>O que fazer</th></tr><tr><td>O PDF tem senha</td><td>Abra no leitor de PDF, salve uma cópia sem senha e converta a cópia.</td></tr><tr><td>Nenhum texto encontrado</td><td>Escolha <strong>Forçar OCR em tudo</strong> e tente de novo.</td></tr><tr><td>Este EPUB tem proteção (DRM)</td><td>O texto está bloqueado pela loja, e o Polpa não remove a proteção.</td></tr><tr><td>A conversão falhou</td><td>Tente de novo. Se repetir, feche outros programas, porque pode faltar memória. O registro do erro fica em <strong>~/.local/share/polpa/polpa.log</strong>.</td></tr><tr><td>O texto sai embaralhado</td><td>A fonte do PDF está com defeito. Use <strong>Forçar OCR em tudo</strong>.</td></tr></table>
+
+<h3 id="a-licencas">Licenças e créditos</h3>
+<p><strong>O Polpa é baseado no Docling e no docling.rs.</strong> São eles que leem e convertem os documentos. O Polpa é um projeto independente, sem vínculo com a IBM, o Docling Project ou a Anthropic.</p>
+<table><tr><th>Componente</th><th>Autoria</th><th>Licença</th></tr>
+<tr><td>Polpa</td><td>rmveiga80</td><td>Apache 2.0</td></tr>
+<tr><td><a href="https://github.com/docling-project/docling">Docling</a></td><td>IBM Research e Docling Project</td><td>MIT</td></tr>
+<tr><td><a href="https://github.com/docling-project/docling.rs">docling.rs</a>, o motor de conversão</td><td>Artem Kustikov</td><td>MIT</td></tr>
+<tr><td><a href="https://huggingface.co/docling-project/docling-layout-heron">Modelo de página</a></td><td>Docling Project</td><td>Apache 2.0</td></tr>
+<tr><td><a href="https://huggingface.co/docling-project/docling-models">Modelo de tabelas, TableFormer</a></td><td>Docling Project</td><td>CDLA-Permissive 2.0 e Apache 2.0</td></tr>
+<tr><td>Modelos de OCR, PP-OCRv6</td><td><a href="https://github.com/PaddlePaddle/PaddleOCR">PaddleOCR</a> e <a href="https://github.com/RapidAI/RapidOCR">RapidOCR</a></td><td>Apache 2.0</td></tr>
+<tr><td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td><td>Microsoft</td><td>MIT</td></tr>
+<tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a>, a janela</td><td>Tauri Programme</td><td>MIT ou Apache 2.0</td></tr>
+<tr><td>Fontes Familjen Grotesk e Literata</td><td>Seus autores, citados na licença</td><td>SIL OFL 1.1</td></tr>
+<tr><td>Demais bibliotecas em Rust</td><td>Citadas nos textos completos</td><td>MIT, Apache 2.0, BSD, MPL 2.0 e outras livres</td></tr></table>
+<p>Na licença do Polpa, qualquer pessoa pode usar, copiar, mudar e distribuir o programa, inclusive para vender, desde que mantenha os avisos de licença. Ele é oferecido sem garantia. A licença não dá direito de usar o nome Polpa e a logomarca como marca de outro produto.</p>
+<p>O Polpa só converte. Os direitos sobre os livros e documentos continuam sendo de seus autores.</p>
+<button class="bt">Ver os textos completos das licenças</button>
+
+<h3 id="a-sobre">Sobre</h3>
+<p><strong>Por que Polpa?</strong> É a parte da fruta que se aproveita: tira-se a casca, fica o que alimenta. O programa faz o mesmo com os documentos e entrega o que interessa, o texto. E há o som: em boa parte do Brasil, “polpa” se fala igual a “poupa”. É de propósito: menos casca, menos tokens.</p>
+<p>Polpa __VERSAO__. Converte PDF, DOCX e EPUB em Markdown. Baseado no <a href="https://github.com/docling-project/docling">Docling</a> e no <a href="https://github.com/docling-project/docling.rs">docling.rs</a> 2.127.1. Código em <a href="https://github.com/rmveiga80/polpa">github.com/rmveiga80/polpa</a>.</p>
+</article>
