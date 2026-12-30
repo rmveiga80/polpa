@@ -67,7 +67,8 @@ jobs:
         run: |
           # tela do tamanho da janela: com sobra em volta, o Polpa entende tudo como uma foto e nao le
           if [ "$RUNNER_OS" = Linux ]; then export DISPLAY=:99; Xvfb :99 -screen 0 1180x820x24 & sleep 2; fi
-          "$P" > janela.log 2>&1 &
+          # a maquina do GitHub nao tem sessao de area de trabalho; sem uma, a pagina nao abre
+          $([ "$RUNNER_OS" = Linux ] && echo dbus-run-session) "$P" > janela.log 2>&1 &
           sleep 15
           if [ "$RUNNER_OS" = Windows ]; then
             powershell -Command "Add-Type -A System.Windows.Forms,System.Drawing; \$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object Drawing.Bitmap \$b.Width,\$b.Height; [Drawing.Graphics]::FromImage(\$i).CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('tela.png'); (Get-Process polpa).MainWindowTitle"
