@@ -37,7 +37,7 @@ jobs:
           D=$(ls -d "/c/Program Files/Microsoft Visual Studio/"*/*/VC/Redist/MSVC/*/x64/*.CRT | tail -1)
           cp "$D"/{msvcp140,msvcp140_1,vcruntime140,vcruntime140_1}.dll vcredist/
       - run: cargo test --release
-      - run: npx --yes @tauri-apps/cli@2 build
+      - run: rm -rf target/release/bundle && npx --yes @tauri-apps/cli@2 build
       - name: instala e converte
         run: |
           curl -fsSL -o t.docx https://raw.githubusercontent.com/docling-project/docling.rs/HEAD/tests/data/docx/sources/word_sample.docx
@@ -67,7 +67,7 @@ jobs:
           python -m pip install -q --break-system-packages pillow
           python -c "from PIL import Image; Image.open('tela.png').convert('RGB').save('tela.pdf')"
           python testa-worker.py "$P" "$R" tela.pdf | tee tela.txt
-          grep -q "Converter" tela.txt && grep -q "Tokens poupados" tela.txt
+          grep -q "Arraste arquivos" tela.txt && grep -q "Converter" tela.txt
       - name: complemento, ate onde da sem uma placa
         if: runner.os == 'Windows'
         continue-on-error: true
