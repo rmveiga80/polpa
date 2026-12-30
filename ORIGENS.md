@@ -1,41 +1,31 @@
 # Origens e licenças
 
-O Polpa é baseado no **Docling**, criado pela IBM Research e mantido pelo Docling Project. Quem lê e converte os documentos é o Docling. O código dele não foi alterado nem copiado para cá.
+O Polpa é baseado no **[Docling](https://github.com/docling-project/docling)**, criado pela IBM Research e mantido pelo Docling Project (licença MIT). Quem lê e converte os documentos é o **[docling.rs](https://github.com/docling-project/docling.rs)**, a versão do Docling em Rust, de Artem Kustikov (licença MIT), com os modelos do Docling. O código deles não foi alterado nem copiado para cá.
 
-## Código original
-
-`original/docling` aponta para o repositório oficial, no commit exato da versão 2.159.2 (`1e2a394`). No GitHub, clique na pasta para abrir o original nesse ponto. Para baixar também para o computador:
-
-```bash
-git submodule update --init --depth 1
-```
-
-O programa não usa essa pasta: ela serve para consulta. O que roda é o pacote publicado, instalado pelo `instalar_docling.sh`.
+O Polpa é um projeto independente, sem vínculo com a IBM nem com o Docling Project.
 
 ## Componentes
 
 | Componente | Versão | Papel | Licença |
 |---|---|---|---|
-| [docling](https://github.com/docling-project/docling) | 2.159.2 | Conversão dos documentos | MIT |
-| [docling-core](https://github.com/docling-project/docling-core) | 2.110.0 | Estrutura do documento e saída em Markdown | MIT |
-| [docling-ibm-models](https://github.com/docling-project/docling-ibm-models) | 4.0.6 | Uso dos modelos de página e tabela | MIT |
-| [docling-parse](https://github.com/docling-project/docling-parse) | 7.29.1 | Leitura do texto do PDF | MIT |
-| [pypdfium2](https://github.com/pypdfium2-team/pypdfium2) | 5.16.1 | Abertura de PDFs | BSD-3-Clause, Apache-2.0 e outras |
-| [RapidOCR](https://github.com/RapidAI/RapidOCR) | 3.10.1 | OCR de páginas escaneadas | Apache-2.0 |
-| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | 1.32.0 | Execução do OCR | MIT |
-| [PyTorch](https://github.com/pytorch/pytorch) | 2.16.0 | Execução dos modelos | BSD-3-Clause e outras |
+| [docling.rs](https://github.com/docling-project/docling.rs) | 2.127.1 | Conversão dos documentos | MIT |
+| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | 1.31.0 | Execução dos modelos | MIT |
+| [Tauri](https://github.com/tauri-apps/tauri) | 2.13.1 | Janela e instaladores | MIT ou Apache-2.0 |
+| Bibliotecas do Visual C++, só no Windows | a do compilador | Exigidas pelo ONNX Runtime | Licença do Visual Studio, que permite distribuí-las |
+| Fontes Familjen Grotesk e Literata | | Tipografia, em `rust/fontes/` | SIL OFL 1.1 |
 
-A lista completa está em `versoes-testadas.txt`.
+As demais bibliotecas em Rust estão em `rust/Cargo.lock`. Os textos completos de licença estão em [rust/licencas.txt](rust/licencas.txt) e no menu **Ajuda** do programa.
 
 ## Modelos
 
-São baixados do Hugging Face na primeira conversão e ficam em `cache/huggingface`.
+Vão dentro do instalador, na versão ONNX publicada pelo docling.rs. As revisões estão em [rust/licencas/modelos-NOTICE.md](rust/licencas/modelos-NOTICE.md).
 
-| Modelo | Revisão testada | Licença |
+| Modelo | Papel | Licença |
 |---|---|---|
-| [docling-layout-heron](https://huggingface.co/docling-project/docling-layout-heron) | `8f39ad3` | Apache-2.0 |
-| [docling-models](https://huggingface.co/docling-project/docling-models) | `fc0f2d4` | CDLA-Permissive-2.0 |
+| [docling-layout-heron](https://huggingface.co/docling-project/docling-layout-heron) | Partes da página | Apache-2.0 |
+| [TableFormer](https://huggingface.co/docling-project/docling-models) | Tabelas | CDLA-Permissive-2.0 e Apache-2.0 |
+| PP-OCRv6, do [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) e do [RapidOCR](https://github.com/RapidAI/RapidOCR) | OCR de páginas escaneadas | Apache-2.0 |
 
-## O que é próprio deste projeto
+## Complemento NVIDIA
 
-`fonte/`, `montar.py`, `pdf_para_md.py`, `lote_pdf2md.py` e `instalar_docling.sh`. As fontes tipográficas em `fonte/fontes/` são de terceiros, com licença SIL OFL 1.1.
+É opcional, não faz parte do Polpa e só é baixado quando a pessoa pede. As bibliotecas CUDA e cuDNN, da NVIDIA, e o DirectML, da Microsoft, têm licenças próprias, não livres.

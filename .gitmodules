@@ -1,4 +1,0 @@
-[submodule "original/docling"]
-	path = original/docling
-	url = https://github.com/docling-project/docling
-	shallow = true

@@ -5,7 +5,7 @@
 
 **O Polpa é baseado no [Docling](https://github.com/docling-project/docling)**, criado pela IBM Research e mantido pelo Docling Project (licença MIT), e no [docling.rs](https://github.com/docling-project/docling.rs), a versão dele em Rust, de Artem Kustikov (licença MIT). São eles que leem e convertem os documentos. O Polpa é um projeto independente, sem vínculo com a IBM nem com o Docling Project. Os demais créditos estão em [ORIGENS.md](ORIGENS.md).
 
-Converte PDF, DOCX e EPUB em Markdown com o [Docling](https://github.com/docling-project/docling). A interface roda no próprio computador, e nenhum documento sai dele. A única consulta à internet durante o uso é a cotação do dólar, no Banco Central.
+O Polpa é um programa para Linux, Windows 11 e Mac com chip Apple (M1 ou mais novo, macOS 14 em diante). Ele converte PDF, DOCX e EPUB em Markdown no próprio computador, e nenhum documento sai dele. O instalador já traz tudo, inclusive os modelos. A internet só é usada para a cotação do dólar, no Banco Central, e para baixar o complemento NVIDIA, se a pessoa pedir.
 
 ## Por que Polpa?
 
@@ -23,9 +23,43 @@ The app does something similar to documents. A PDF carries page images and forma
 
 There is a pun, too. In much of Brazil, *polpa* sounds just like *poupa*, "it saves". Less peel, fewer tokens.
 
-## A versão nova, em Rust
+## Instalar
 
-O Polpa está sendo refeito em Rust, na pasta [rust](rust/): um instalador só, sem Python e sem baixar nada depois, com os modelos incluídos. Funciona no Linux, no Windows 11 e no Mac com chip Apple (M1 ou mais novo, macOS 14 em diante). Para montar o `.deb`:
+Os instaladores prontos são publicados em [Releases](https://github.com/rmveiga80/polpa/releases). Eles ainda não têm assinatura digital, então o Windows e o Mac mostram um aviso na primeira vez.
+
+- **Linux Mint 22, Ubuntu 24.04 ou mais novos:** `sudo apt install ./polpa_VERSAO_amd64.deb`, na pasta do download.
+- **Windows 11:** abra o instalador. No aviso azul, clique em **Mais informações** e em **Executar assim mesmo**.
+- **Mac:** arraste o Polpa para **Aplicativos** e abra. Depois vá em **Ajustes do Sistema**, **Privacidade e Segurança**, **Abrir Mesmo Assim**.
+
+## Usar
+
+Arraste arquivos ou uma pasta para a janela, ou cole um caminho e clique em **Converter**. A ajuda completa, em português e inglês, está no botão **Ajuda**.
+
+| Entrada | Saída |
+|---|---|
+| Arquivo | Ao lado do original, com final `.md` |
+| Pasta | Pasta nova com " - MD" no nome e as mesmas subpastas; o que já foi convertido é pulado |
+| Algo em um lugar protegido | Pasta `Polpa`, na pasta pessoal |
+
+As imagens não entram no `.md`. PDFs escaneados passam por OCR. EPUB com DRM não é convertido. Confira valores e quantidades com o original.
+
+## Placa NVIDIA
+
+Com uma placa NVIDIA, a tela oferece um complemento opcional (2,2 GB no Linux, 390 MB no Windows) que passa parte da conversão de PDFs para ela e mostra o uso da placa. Ele não faz parte do Polpa: é baixado da NVIDIA, da Microsoft e do docling.rs só quando a pessoa pede, e as bibliotecas da NVIDIA e o DirectML da Microsoft têm licenças próprias, não livres.
+
+## Tokens poupados e valor em dinheiro
+
+A tela soma os tokens poupados na sessão e desde sempre, com um histórico por sessão. É uma estimativa por uso do texto no lugar do PDF:
+
+- **PDF com texto:** cerca de 1.560 tokens por página, o custo da imagem que o Claude [recebe junto com o texto](https://platform.claude.com/docs/en/build-with-claude/pdf-support). Nos modelos de resolução alta, a economia pode ser maior.
+- **PDF escaneado:** o mesmo valor, menos os tokens do texto lido por OCR. Se der negativo, conta zero.
+- **DOCX e EPUB:** zero, porque já iriam só como texto.
+
+O valor aparece em reais na tela em português e em dólares na tela em inglês, pelo [preço de entrada da API do Claude](https://platform.claude.com/docs/en/about-claude/pricing) para o modelo escolhido na tela. A cotação é a do dólar comercial de venda do [Banco Central](https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario); sem internet, vale a última guardada, e também dá para digitar outra. Numa assinatura não se paga por token, então a economia vira limite de uso, não dinheiro. Os preços são de 30/12/2026 e ficam em `PRECOS`, no `rust/pagina.html`.
+
+## Montar a partir do código
+
+No Linux, para gerar o `.deb`:
 
 ```bash
 sudo apt install libwebkit2gtk-4.1-dev librsvg2-dev   # além do Rust e do Node
@@ -33,79 +67,15 @@ git clone https://github.com/rmveiga80/polpa
 polpa/rust/monta-deb.sh   # gera o .deb em polpa/rust/target
 ```
 
-Nessa versão, os textos ficam sempre ao lado do original (pasta vira "nome - MD"), e a ajuda completa, com as licenças, está no botão **Ajuda**. A lista das bibliotecas usadas e seus textos de licença está em [rust/licencas.txt](rust/licencas.txt).
-
-Os instaladores de Windows e Mac são montados e testados pelo GitHub, na ação [instaladores](.github/workflows/instaladores.yml). Eles ainda não têm assinatura digital, então o sistema mostra um aviso na primeira vez.
-
-Com uma placa NVIDIA, a tela oferece um complemento opcional (2,2 GB no Linux, 390 MB no Windows) que passa parte da conversão de PDFs para ela. Ele não faz parte do Polpa: é baixado da NVIDIA, da Microsoft e do docling.rs só quando a pessoa pede, e as bibliotecas da NVIDIA e o DirectML da Microsoft têm licenças próprias, não livres.
-
-O restante desta página descreve a versão atual, em Python.
-
-## Instalar (Linux)
-
-Precisa de Python 3.10 ou mais novo, `python3-venv` e cerca de 15 GB livres.
-
-```bash
-git clone https://github.com/rmveiga80/polpa
-bash polpa/instalar_docling.sh "/pasta/do/disco"
-```
-
-O instalador cria `/pasta/do/disco/Docling`, copia os programas para lá e põe o atalho **Polpa** no menu e na área de trabalho. Com Chrome, Chromium, Brave ou Edge, ele abre em janela própria; sem eles, no navegador padrão. O botão **Escolher pasta** depende do `zenity` ou do `kdialog`.
-
-## Onde ficam os textos
-
-| Entrada | Saída |
-|---|---|
-| Arquivos ou pastas arrastados para a tela | Pasta `CONVERTIDOS`, com as mesmas subpastas |
-| Caminho de um arquivo | Ao lado do original |
-| Pasta | Pasta nova com " - MD" no nome; o que já foi convertido é pulado |
-
-As imagens não entram no `.md`. PDFs escaneados passam por OCR. EPUB com DRM não é convertido. Confira valores e quantidades com o original.
-
-## Tokens poupados e valor em dinheiro
-
-A tela soma os tokens poupados na sessão (de abrir até **Encerrar**) e desde sempre, com um histórico por sessão. É uma estimativa por uso do texto no lugar do PDF:
-
-- **PDF com texto:** cerca de 1.560 tokens por página, o custo da imagem que o Claude [recebe junto com o texto](https://platform.claude.com/docs/en/build-with-claude/pdf-support). Nos modelos de resolução alta, a economia pode ser maior.
-- **PDF escaneado:** o mesmo valor, menos os tokens do texto lido por OCR. Se der negativo, conta zero.
-- **DOCX e EPUB:** zero, porque já iriam só como texto.
-
-O valor aparece em reais na tela em português e em dólares na tela em inglês. Ele usa o [preço de entrada da API do Claude](https://platform.claude.com/docs/en/about-claude/pricing), por padrão o do Opus 5.6 (US$ 4 por milhão de tokens); o modelo se escolhe na própria tela. A cotação é a do dólar comercial de venda do [Banco Central](https://dadosabertos.bcb.gov.br/dataset/1-taxa-de-cambio---livre---dolar-americano-venda---diario), consultada ao abrir e ao longo do dia. Sem internet, vale a última, guardada em `cotacao.json`. Também dá para digitar outra, que fica valendo até você voltar para a do dia. Numa assinatura não se paga por token, então a economia vira limite de uso, não dinheiro. Os preços são de 30/12/2026 e ficam em `PRECOS`, no `fonte/pagina.html`.
-
-No total, cada arquivo (mesmo nome e tamanho) conta uma vez; na sessão, aparece sempre que for convertido. O histórico fica em `historico_tokens.jsonl`, na pasta `Docling`; apagar esse arquivo zera a soma. Conversões anteriores ao contador entram quando o original ainda está na pasta de onde saiu a pasta " - MD".
-
-Se uma versão antiga ainda estiver aberta, abrir o programa novo encerra a antiga, a não ser que ela esteja convertendo.
-
-## Estrutura
-
-No GitHub:
+Os instaladores de Windows e Mac são montados e testados pelo GitHub, na ação [instaladores](.github/workflows/instaladores.yml).
 
 ```
-pdf_para_md.py          programa com a interface (gerado pelo montar.py)
-lote_pdf2md.py          conversão em lote pelo terminal, só PDF
-instalar_docling.sh     instala o Docling e o programa
-requirements.txt        versões usadas
-versoes-testadas.txt    todas as dependências do teste
-montar.py               junta fonte/ em pdf_para_md.py
-fonte/                  código, página e fontes; edite aqui
-rust/                   versão nova, em Rust
-marca/                  logomarca do Polpa em SVG
-original/docling        código oficial do Docling, na versão usada
-ORIGENS.md              origem e licença de cada componente
+rust/         programa, tela, ajuda, fontes e licenças
+marca/        logomarca do Polpa em SVG
+ORIGENS.md    origem e licença de cada componente
 ```
 
-No computador, depois de instalar:
-
-```
-Docling/
-  pdf_para_md.py  lote_pdf2md.py  pdf2md.sh
-  venv/           Docling e dependências, cerca de 7 GB
-  cache/          modelos baixados
-  CONVERTIDOS/    textos dos arquivos soltos na tela
-  historico_tokens.jsonl  soma dos tokens poupados
-```
-
-`venv`, `cache`, livros e textos convertidos não vão para o GitHub.
+A primeira versão, em Python, saiu do repositório em 30/12/2026 e continua no [histórico](https://github.com/rmveiga80/polpa/tree/122defaf124eb64829dabbe81986ec4e256ba4d5).
 
 ## Licença
 

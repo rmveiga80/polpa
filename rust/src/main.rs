@@ -226,9 +226,9 @@ impl Polpa {
         let c = r.uri().path();
         ok("application/json", match c {
             "/" => return ok("text/html; charset=utf-8", include_bytes!("../pagina.html").to_vec()),
-            "/fonte/familjen.woff2" => return ok("font/woff2", include_bytes!("../../fonte/fontes/familjen.woff2").to_vec()),
-            "/fonte/literata.woff2" => return ok("font/woff2", include_bytes!("../../fonte/fontes/literata.woff2").to_vec()),
-            "/fonte/literata-italico.woff2" => return ok("font/woff2", include_bytes!("../../fonte/fontes/literata-italico.woff2").to_vec()),
+            "/fonte/familjen.woff2" => return ok("font/woff2", include_bytes!("../fontes/familjen.woff2").to_vec()),
+            "/fonte/literata.woff2" => return ok("font/woff2", include_bytes!("../fontes/literata.woff2").to_vec()),
+            "/fonte/literata-italico.woff2" => return ok("font/woff2", include_bytes!("../fontes/literata-italico.woff2").to_vec()),
             "/ajuda/pt" => return ok("text/html; charset=utf-8", self.ajuda(include_str!("../ajuda/pt.html"))),
             "/ajuda/en" => return ok("text/html; charset=utf-8", self.ajuda(include_str!("../ajuda/en.html"))),
             "/licencas" => return ok("text/plain; charset=utf-8", include_bytes!("../licencas.txt").to_vec()),

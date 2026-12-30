@@ -1,3 +1,0 @@
-# Versoes diretas usadas pelo programa. O resto vem junto (ver versoes-testadas.txt).
-docling==2.159.2
-onnxruntime==1.32.0
