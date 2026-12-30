@@ -1,5 +1,5 @@
 # Publica uma versao nova em Releases. So roda quando alguem pede: em Actions, "publicar", "Run workflow".
-# Antes: mudar a versao no rust/Cargo.toml e revisar .github/notas-da-versao.md
+# Antes: mudar a versao no rust/Cargo.toml e revisar .github/notas-da-versao.md. Depois: trocar os links no README.md
 name: publicar
 on:
   workflow_dispatch:

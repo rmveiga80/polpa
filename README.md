@@ -7,6 +7,22 @@
 
 O Polpa é um programa para Linux, Windows 11 e Mac com chip Apple (M1 ou mais novo, macOS 14 em diante). Ele converte PDF, DOCX e EPUB em Markdown no próprio computador, e nenhum documento sai dele. O instalador já traz tudo, inclusive os modelos. A internet só é usada para a cotação do dólar, no Banco Central, e para baixar o complemento NVIDIA, se a pessoa pedir.
 
+## Instalar
+
+**Baixe o Polpa 0.3.0 (versão de teste):**
+
+| Sistema | Baixar |
+|---|---|
+| Windows 11 | [Polpa_0.3.0_x64-setup.exe](https://github.com/rmveiga80/polpa/releases/download/v0.3.0/Polpa_0.3.0_x64-setup.exe) (256 MB) |
+| Mac com chip Apple (M1 ou mais novo), macOS 14 em diante | [Polpa_0.3.0_aarch64.dmg](https://github.com/rmveiga80/polpa/releases/download/v0.3.0/Polpa_0.3.0_aarch64.dmg) (308 MB) |
+| Linux Mint 22, Ubuntu 24.04 ou mais novos | [polpa_0.3.0_amd64.deb](https://github.com/rmveiga80/polpa/releases/download/v0.3.0/polpa_0.3.0_amd64.deb) (275 MB) |
+
+Todas as versões ficam em [Releases](https://github.com/rmveiga80/polpa/releases). Os instaladores ainda não têm assinatura digital, então o Windows e o Mac mostram um aviso na primeira vez.
+
+- **Linux:** `sudo apt install ./polpa_0.3.0_amd64.deb`, na pasta do download.
+- **Windows 11:** abra o instalador. No aviso azul, clique em **Mais informações** e em **Executar assim mesmo**.
+- **Mac:** arraste o Polpa para **Aplicativos** e abra. Depois vá em **Ajustes do Sistema**, **Privacidade e Segurança**, **Abrir Mesmo Assim**.
+
 ## Por que Polpa?
 
 Polpa é a parte da fruta que se aproveita: tira-se a casca, fica o que alimenta. É também a massa de que se faz o papel.
@@ -22,14 +38,6 @@ E há o som. Em boa parte do Brasil, "polpa" se fala igual a "poupa". Não é er
 The app does something similar to documents. A PDF carries page images and formatting that weigh on an AI model. Polpa peels that away and keeps what matters: the text, in Markdown.
 
 There is a pun, too. In much of Brazil, *polpa* sounds just like *poupa*, "it saves". Less peel, fewer tokens.
-
-## Instalar
-
-Os instaladores prontos são publicados em [Releases](https://github.com/rmveiga80/polpa/releases). Eles ainda não têm assinatura digital, então o Windows e o Mac mostram um aviso na primeira vez.
-
-- **Linux Mint 22, Ubuntu 24.04 ou mais novos:** `sudo apt install ./polpa_VERSAO_amd64.deb`, na pasta do download.
-- **Windows 11:** abra o instalador. No aviso azul, clique em **Mais informações** e em **Executar assim mesmo**.
-- **Mac:** arraste o Polpa para **Aplicativos** e abra. Depois vá em **Ajustes do Sistema**, **Privacidade e Segurança**, **Abrir Mesmo Assim**.
 
 ## Usar
 
