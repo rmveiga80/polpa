@@ -19,7 +19,7 @@ esac
 [ -s modelos/onnxruntime/$L ] && exit
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 curl -fsSL --retry 3 -o "$D/o.$X" "https://github.com/microsoft/onnxruntime/releases/download/v$V/onnxruntime-$T-$V.$X"
-echo "$S  $D/o.$X" | confere
-if [ $X = zip ]; then unzip -q "$D/o.zip" -d "$D"; else tar xzf "$D/o.tgz" -C "$D"; fi
+(cd "$D" && echo "$S  o.$X" | confere -)
+if [ $X = zip ]; then (cd "$D" && /c/Windows/System32/tar.exe -xf o.zip); else tar xzf "$D/o.tgz" -C "$D"; fi
 cp "$D/onnxruntime-$T-$V/LICENSE" "$D/onnxruntime-$T-$V/ThirdPartyNotices.txt" modelos/onnxruntime/
 cp -L "$D/onnxruntime-$T-$V/lib/$L" modelos/onnxruntime/
