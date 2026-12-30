@@ -6,6 +6,7 @@ use sha2::{Digest, Sha256};
 use std::{fs, io::{Error, Read, Result, Write}, path::{Path, PathBuf}, sync::Mutex};
 
 type Pacote = (&'static str, u64, &'static str);
+#[cfg(not(target_os = "macos"))]
 const MODELO: Pacote = ("https://github.com/docling-project/docling.rs/releases/download/models-v1/layout_heron.onnx", 172208540, "4f6125ab049d2844c85f13f3d9db527c6aeee88e5da2cf15e08379d456ad55d2");
 
 /// CUDA 12, que serve da GTX 900 em diante.

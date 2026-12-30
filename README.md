@@ -25,7 +25,7 @@ There is a pun, too. In much of Brazil, *polpa* sounds just like *poupa*, "it sa
 
 ## A versão nova, em Rust
 
-O Polpa está sendo refeito em Rust, na pasta [rust](rust/): um instalador só, sem Python e sem baixar nada depois, com os modelos incluídos. O pacote `.deb` para Linux já pode ser montado; Windows 11 e Mac (M1 ou mais novo) vêm em seguida.
+O Polpa está sendo refeito em Rust, na pasta [rust](rust/): um instalador só, sem Python e sem baixar nada depois, com os modelos incluídos. Funciona no Linux, no Windows 11 e no Mac com chip Apple (M1 ou mais novo, macOS 14 em diante). Para montar o `.deb`:
 
 ```bash
 sudo apt install libwebkit2gtk-4.1-dev librsvg2-dev   # além do Rust e do Node
@@ -35,7 +35,9 @@ polpa/rust/monta-deb.sh   # gera o .deb em polpa/rust/target
 
 Nessa versão, os textos ficam sempre ao lado do original (pasta vira "nome - MD"), e a ajuda completa, com as licenças, está no botão **Ajuda**. A lista das bibliotecas usadas e seus textos de licença está em [rust/licencas.txt](rust/licencas.txt).
 
-Com uma placa NVIDIA, a tela oferece um complemento opcional de 2,2 GB que passa parte da conversão de PDFs para ela. Ele não faz parte do Polpa: é baixado da NVIDIA, da Microsoft e do docling.rs só quando a pessoa pede, e as bibliotecas da NVIDIA têm licença própria, não livre.
+Os instaladores de Windows e Mac são montados e testados pelo GitHub, na ação [instaladores](.github/workflows/instaladores.yml). Eles ainda não têm assinatura digital, então o sistema mostra um aviso na primeira vez.
+
+Com uma placa NVIDIA, a tela oferece um complemento opcional (2,2 GB no Linux, 390 MB no Windows) que passa parte da conversão de PDFs para ela. Ele não faz parte do Polpa: é baixado da NVIDIA, da Microsoft e do docling.rs só quando a pessoa pede, e as bibliotecas da NVIDIA e o DirectML da Microsoft têm licenças próprias, não livres.
 
 O restante desta página descreve a versão atual, em Python.
 
