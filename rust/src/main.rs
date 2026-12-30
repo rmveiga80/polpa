@@ -25,14 +25,16 @@ use Estado::*;
 struct Item {
     id: u64, nome: String, origem: PathBuf, destino: PathBuf, fixo: bool, pedido: String, estado: Estado,
     paginas: Option<u64>, feitas: u64, ocr: Option<bool>, inicio: Option<Instant>, segundos: Option<u64>,
-    erro: Option<String>, parcial: bool, md: Option<PathBuf>, poupa: u64, placa: bool,
+    erro: Option<String>, parcial: bool, md: Option<PathBuf>, poupa: u64,
+    placa: bool, placa_falhou: bool, usos: (u64, u64), uso: Option<u32>, // soma e quantidade de medidas; a ultima
 }
 
 impl Item {
     fn json(&self) -> Value {
         let estado = match self.estado { Fila => "fila", Convertendo => "convertendo", Pronto => "pronto", Erro => "erro", Cancelado => "cancelado" };
         json!({"id": self.id, "nome": self.nome, "estado": estado, "paginas": self.paginas, "feitas": self.feitas, "ocr": self.ocr, "segundos": self.segundos,
-            "decorrido": self.inicio.map_or(0, |t| t.elapsed().as_secs()), "erro": self.erro, "parcial": self.parcial, "md": self.md, "poupa": self.poupa, "placa": self.placa})
+            "decorrido": self.inicio.map_or(0, |t| t.elapsed().as_secs()), "erro": self.erro, "parcial": self.parcial, "md": self.md, "poupa": self.poupa, "placa": self.placa, "placa_falhou": self.placa_falhou,
+            "uso": self.uso, "uso_medio": self.usos.0.checked_div(self.usos.1)})
     }
 }
 
@@ -79,8 +81,13 @@ impl Polpa {
             (t.estado, t.inicio) = (Convertendo, Some(Instant::now()));
             let (id, pedido) = (t.id, json!({"arq": t.origem, "ocr": t.pedido}));
             drop(d);
-            let mut placa = self.nv.fase() == Fase::Ligado;
+            let ligada = self.nv.fase() == Fase::Ligado;
+            let mut placa = ligada;
             let r = loop {
+                if let Some(t) = self.dados().acha(id) {
+                    let pdf = t.origem.extension().is_some_and(|e| e.eq_ignore_ascii_case("pdf")); // so PDF usa a placa
+                    (t.placa, t.placa_falhou, t.usos, t.uso) = (placa && pdf, ligada && !placa && pdf, (0, 0), None);
+                }
                 if placa != na_placa { canal = None; para_worker(&mut self.dados()); na_placa = placa; }
                 if canal.is_none() { canal = self.inicia_worker(id, placa); }
                 let r = canal.as_mut().and_then(|c| self.conversa(c, id, &pedido));
@@ -89,7 +96,6 @@ impl Polpa {
                 if placa && r.as_ref().is_none_or(|r| r["erro"] == "falha" || r["parcial"] == true) { placa = false; continue; }
                 break r;
             };
-            if let Some(t) = self.dados().acha(id) { t.placa = placa && t.paginas.is_some(); } // so PDF tem paginas e usa a placa
             self.termina(id, r.unwrap_or(json!({"erro": "falha"})));
         }
     }
@@ -201,6 +207,13 @@ impl Polpa {
         }
     }
 
+    /// A tela pergunta uma vez por segundo; cada pergunta e uma medida do uso da placa.
+    fn mede(&self, d: &mut Dados) {
+        let Some(t) = d.fila.iter_mut().find(|t| t.estado == Convertendo && t.placa) else { return self.nv.larga_medidor() };
+        t.uso = self.nv.uso();
+        if let Some(u) = t.uso { t.usos = (t.usos.0 + u as u64, t.usos.1 + 1); }
+    }
+
     fn ajuda(&self, s: &str) -> Vec<u8> {
         let pasta = self.pasta.to_string_lossy().replace('&', "&amp;").replace('<', "&lt;");
         s.replace("__VERSAO__", env!("CARGO_PKG_VERSION")).replace("__DADOS__", &pasta).into_bytes()
@@ -220,7 +233,7 @@ impl Polpa {
             "/ajuda/en" => return ok("text/html; charset=utf-8", self.ajuda(include_str!("../ajuda/en.html"))),
             "/licencas" => return ok("text/plain; charset=utf-8", include_bytes!("../licencas.txt").to_vec()),
             "/api/site" => match j["url"].as_str() { Some(u) if u.starts_with("https://") && abre(u.as_ref()).is_ok() => json!({"ok": true}), _ => json!({"erro": "abrir"}) },
-            "/api/estado" => { let d = self.dados(); json!({"tokens": d.hist.resumo(), "dolar": d.dolar.json(), "nvidia": self.nv.json(), "itens": d.fila.iter().map(Item::json).collect::<Value>()}) }
+            "/api/estado" => { let mut d = self.dados(); self.mede(&mut d); json!({"tokens": d.hist.resumo(), "dolar": d.dolar.json(), "nvidia": self.nv.json(), "itens": d.fila.iter().map(Item::json).collect::<Value>()}) }
             "/api/historico" => self.dados().hist.por_sessao(),
             "/api/caminho" => self.varios(&j),
             "/api/escolher" => {
@@ -297,7 +310,8 @@ impl Dados {
         self.ultimo += 1;
         let nome = origem.file_name().unwrap_or_default().to_string_lossy().into_owned();
         self.fila.push(Item { id: self.ultimo, nome, origem, destino, fixo, pedido: pedido.into(), estado: Fila, paginas: None, feitas: 0, ocr: None,
-            inicio: None, segundos: None, erro: None, parcial: false, md: None, poupa: 0, placa: false });
+            inicio: None, segundos: None, erro: None, parcial: false, md: None, poupa: 0,
+            placa: false, placa_falhou: false, usos: (0, 0), uso: None });
     }
 }
 

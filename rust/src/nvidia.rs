@@ -69,14 +69,14 @@ use sistema::*;
 #[derive(Clone, Copy, PartialEq)]
 pub enum Fase { Fora, Baixando, Cancelando, Testando, Ligado, Erro(&'static str) }
 
-pub struct Nvidia { pub pasta: PathBuf, placa: Option<String>, driver: u32, m: Mutex<(Fase, u64)> }
+pub struct Nvidia { pub pasta: PathBuf, placa: Option<String>, driver: u32, m: Mutex<(Fase, u64)>, medidor: Mutex<Option<Medidor>> }
 
 impl Nvidia {
     pub fn abre(pasta: PathBuf) -> Self {
         let (placa, driver) = placa();
         // sem a placa (trocou de computador ou de driver), o complemento fica guardado, mas desligado
         let fase = if placa.is_some() && pasta.join("ligado").exists() { Fase::Ligado } else { Fase::Fora };
-        Self { pasta, placa, driver, m: Mutex::new((fase, 0)) }
+        Self { pasta, placa, driver, m: Mutex::new((fase, 0)), medidor: Mutex::new(None) }
     }
     pub fn fase(&self) -> Fase { self.m.lock().unwrap().0 }
     pub fn muda(&self, f: Fase) { self.m.lock().unwrap().0 = f; }
@@ -135,11 +135,43 @@ impl Nvidia {
         self.muda(Fase::Fora);
     }
 
+    /// Quanto da placa esta em uso agora, em %. E da placa inteira, com os outros programas.
+    pub fn uso(&self) -> Option<u32> {
+        let mut m = self.medidor.lock().unwrap();
+        if m.is_none() { *m = Medidor::abre(); }
+        m.as_ref()?.uso()
+    }
+    /// Fecha o medidor, que impediria a placa de notebook de adormecer.
+    pub fn larga_medidor(&self) { *self.medidor.lock().unwrap() = None; }
+
     /// O que o processo de conversao precisa para usar a placa.
     pub fn ambiente(&self) -> [(&'static str, PathBuf); 4] {
         let (ep, pasta) = if cfg!(windows) { ("directml", "POLPA_DLLS") } else { ("cuda", "LD_LIBRARY_PATH") };
         [("DOCLING_RS_EP", ep.into()), (pasta, self.pasta.clone()), ("ORT_DYLIB_PATH", self.pasta.join(format!("{DLL_PREFIX}onnxruntime{DLL_SUFFIX}"))), ("DOCLING_LAYOUT_ONNX", self.pasta.join("layout_heron.onnx"))]
     }
+}
+
+/// A NVML, que vem com o driver da NVIDIA. shortcut: mede a primeira placa; com duas ou mais, achar a que o CUDA escolheu
+struct Medidor { nvml: libloading::Library, placa: usize }
+
+impl Medidor {
+    fn abre() -> Option<Self> {
+        unsafe {
+            let nvml = libloading::Library::new(if cfg!(windows) { "nvml.dll" } else { "libnvidia-ml.so.1" }).ok()?;
+            if nvml.get::<unsafe extern "C" fn() -> i32>(b"nvmlInit_v2").ok()?() != 0 { return None; }
+            let mut m = Self { nvml, placa: 0 }; // daqui em diante, o Drop fecha
+            let r = m.nvml.get::<unsafe extern "C" fn(u32, *mut usize) -> i32>(b"nvmlDeviceGetHandleByIndex_v2").ok()?(0, &mut m.placa);
+            (r == 0).then_some(m)
+        }
+    }
+    fn uso(&self) -> Option<u32> {
+        let mut u = [0u32; 2]; // placa e memoria
+        let r = unsafe { self.nvml.get::<unsafe extern "C" fn(usize, *mut u32) -> i32>(b"nvmlDeviceGetUtilizationRates").ok()?(self.placa, u.as_mut_ptr()) };
+        (r == 0).then_some(u[0])
+    }
+}
+impl Drop for Medidor {
+    fn drop(&mut self) { unsafe { if let Ok(f) = self.nvml.get::<unsafe extern "C" fn() -> i32>(b"nvmlShutdown") { f(); } } }
 }
 
 fn total() -> u64 { PACOTES.iter().map(|p| p.1).sum() }
@@ -180,7 +212,7 @@ mod testes {
     #[test]
     #[ignore]
     fn baixa_tudo() {
-        let n = Nvidia { pasta: std::env::var("POLPA_PASTA").unwrap().into(), placa: None, driver: 0, m: Mutex::new((Fase::Baixando, 0)) };
+        let n = Nvidia { pasta: std::env::var("POLPA_PASTA").unwrap().into(), placa: None, driver: 0, m: Mutex::new((Fase::Baixando, 0)), medidor: Mutex::new(None) };
         n.baixa().unwrap();
         assert_eq!(n.json()["pct"], 100);
         for (_, p) in &n.ambiente()[1..] { assert!(p.exists(), "{p:?}"); }
@@ -188,7 +220,7 @@ mod testes {
 
     #[test]
     fn copia_confere_a_soma_e_para_quando_cancelada() {
-        let n = Nvidia { pasta: std::env::temp_dir(), placa: None, driver: 0, m: Mutex::new((Fase::Baixando, 0)) };
+        let n = Nvidia { pasta: std::env::temp_dir(), placa: None, driver: 0, m: Mutex::new((Fase::Baixando, 0)), medidor: Mutex::new(None) };
         let arq = std::env::temp_dir().join(format!("polpa-teste-nv-{}", std::process::id()));
         let soma = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"; // "abc"
         assert!(n.copia(&b"abc"[..], &arq, soma).is_ok());
