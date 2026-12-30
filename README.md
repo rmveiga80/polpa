@@ -3,7 +3,27 @@
   <img src="marca/polpa-com-assinatura-claro.svg" alt="Polpa. Converte PDF, DOCX e EPUB em Markdown" width="420">
 </picture>
 
+**O Polpa é baseado no [Docling](https://github.com/docling-project/docling)**, criado pela IBM Research e mantido pelo Docling Project (licença MIT), e no [docling.rs](https://github.com/docling-project/docling.rs), a versão dele em Rust, de Artem Kustikov (licença MIT). São eles que leem e convertem os documentos. O Polpa é um projeto independente, sem vínculo com a IBM nem com o Docling Project. Os demais créditos estão em [ORIGENS.md](ORIGENS.md).
+
 Converte PDF, DOCX e EPUB em Markdown com o [Docling](https://github.com/docling-project/docling). A interface roda no próprio computador, e nenhum documento sai dele. A única consulta à internet durante o uso é a cotação do dólar, no Banco Central.
+
+## Por que Polpa?
+
+Polpa é a parte da fruta que se aproveita: tira-se a casca, fica o que alimenta. É também a massa de que se faz o papel.
+
+O programa faz algo parecido com os documentos. Um PDF carrega páginas, imagens e formatação que pesam na hora de usar uma inteligência artificial. O Polpa tira essa casca e entrega o que interessa: o texto, em Markdown.
+
+E há o som. Em boa parte do Brasil, "polpa" se fala igual a "poupa". Não é erro de português, é de propósito: menos casca, menos tokens.
+
+### Why Polpa?
+
+*Polpa* is Portuguese for pulp: the part of the fruit worth keeping once the peel is gone, and also the material paper is made from.
+
+The app does something similar to documents. A PDF carries page images and formatting that weigh on an AI model. Polpa peels that away and keeps what matters: the text, in Markdown.
+
+There is a pun, too. In much of Brazil, *polpa* sounds just like *poupa*, "it saves". Less peel, fewer tokens.
+
+> **Em desenvolvimento:** os instaladores para Linux, Windows e Mac ainda estão sendo feitos. Por enquanto, a instalação é a descrita abaixo, só para Linux.
 
 ## Instalar (Linux)
 
@@ -69,3 +89,7 @@ Docling/
 ```
 
 `venv`, `cache`, livros e textos convertidos não vão para o GitHub.
+
+## Licença
+
+[Apache 2.0](LICENSE). O nome Polpa e a logomarca não fazem parte da licença. Os componentes de terceiros mantêm as suas, listadas em [ORIGENS.md](ORIGENS.md).

@@ -1,6 +1,6 @@
 # Origens e licenças
 
-Este projeto é uma interface para o **Docling**, criado pela IBM Research e mantido pelo Docling Project. Quem lê e converte os documentos é o Docling. O código dele não foi alterado nem copiado para cá.
+O Polpa é baseado no **Docling**, criado pela IBM Research e mantido pelo Docling Project. Quem lê e converte os documentos é o Docling. O código dele não foi alterado nem copiado para cá.
 
 ## Código original
 

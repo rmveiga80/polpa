@@ -1,0 +1,9 @@
+Polpa
+Copyright 2026 rmveiga80
+
+Licenciado sob a Apache License 2.0 (arquivo LICENSE).
+
+Baseado no Docling (https://github.com/docling-project/docling), criado pela IBM Research e mantido pelo
+Docling Project, Copyright The Docling Contributors, licenca MIT,
+e no docling.rs (https://github.com/docling-project/docling.rs), de Artem Kustikov, licenca MIT.
+O Polpa e um projeto independente, sem vinculo com a IBM nem com o Docling Project.
