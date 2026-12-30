@@ -1,20 +1,21 @@
 [package]
 name = "polpa"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Converte PDF, DOCX e EPUB em Markdown"
 license = "Apache-2.0"
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
-docling = { version = "=2.127.1", default-features = false, features = ["preserve-order", "pdf", "ort-load-dynamic"] }
+docling = { version = "=2.127.1", default-features = false, features = ["preserve-order", "pdf", "ort-load-dynamic", "cuda"] }
 percent-encoding = "2"
 serde_json = "1"
 tauri = { version = "2.13", features = ["custom-protocol"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-single-instance = "2"
-ureq = "3"
-zip = { version = "9", default-features = false }
+sha2 = "0.10"
+ureq = { version = "3", features = ["platform-verifier"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

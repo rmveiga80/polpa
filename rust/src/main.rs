@@ -2,7 +2,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 mod contas;
 mod motor;
+mod nvidia;
 use contas::{Dolar, Historico};
+use nvidia::{Fase, Nvidia};
 use serde_json::{Value, json};
 use std::{
     io::{BufRead, BufReader, Write},
@@ -23,34 +25,42 @@ use Estado::*;
 struct Item {
     id: u64, nome: String, origem: PathBuf, destino: PathBuf, fixo: bool, pedido: String, estado: Estado,
     paginas: Option<u64>, feitas: u64, ocr: Option<bool>, inicio: Option<Instant>, segundos: Option<u64>,
-    erro: Option<String>, parcial: bool, md: Option<PathBuf>, poupa: u64,
+    erro: Option<String>, parcial: bool, md: Option<PathBuf>, poupa: u64, placa: bool,
 }
 
 impl Item {
     fn json(&self) -> Value {
         let estado = match self.estado { Fila => "fila", Convertendo => "convertendo", Pronto => "pronto", Erro => "erro", Cancelado => "cancelado" };
         json!({"id": self.id, "nome": self.nome, "estado": estado, "paginas": self.paginas, "feitas": self.feitas, "ocr": self.ocr, "segundos": self.segundos,
-            "decorrido": self.inicio.map_or(0, |t| t.elapsed().as_secs()), "erro": self.erro, "parcial": self.parcial, "md": self.md, "poupa": self.poupa})
+            "decorrido": self.inicio.map_or(0, |t| t.elapsed().as_secs()), "erro": self.erro, "parcial": self.parcial, "md": self.md, "poupa": self.poupa, "placa": self.placa})
     }
 }
 
 struct Dados { fila: Vec<Item>, ultimo: u64, hist: Historico, dolar: Dolar, filho: Option<Child> }
 
-struct Polpa { d: Mutex<Dados>, chegou: Condvar, recursos: PathBuf, pasta: PathBuf, saida: PathBuf }
+type Canal = (ChildStdin, BufReader<ChildStdout>);
+
+struct Polpa { d: Mutex<Dados>, chegou: Condvar, recursos: PathBuf, pasta: PathBuf, saida: PathBuf, nv: Nvidia }
 
 impl Polpa {
     fn dados(&self) -> MutexGuard<'_, Dados> { self.d.lock().unwrap() }
 
-    fn inicia_worker(&self, id: u64) -> Option<(ChildStdin, BufReader<ChildStdout>)> {
+    fn worker(&self, placa: bool, log: &str) -> std::io::Result<Child> {
         use std::env::consts::{DLL_PREFIX, DLL_SUFFIX};
-        let mut c = Command::new(std::env::current_exe().ok()?);
+        let mut c = Command::new(std::env::current_exe()?);
         c.arg("--worker").current_dir(&self.recursos) // o docling.rs procura os modelos em .models, na pasta atual
             .env("ORT_DYLIB_PATH", self.recursos.join(format!(".models/onnxruntime/{DLL_PREFIX}onnxruntime{DLL_SUFFIX}")))
+            .env("DOCLING_RS_EP", "cpu") // sem isto, o docling.rs procura os modelos de placa de video
             .stdin(Stdio::piped()).stdout(Stdio::piped())
-            .stderr(std::fs::File::create(self.pasta.join("polpa.log")).map_or(Stdio::null(), Stdio::from));
+            .stderr(std::fs::File::create(self.pasta.join(log)).map_or(Stdio::null(), Stdio::from));
+        if placa { c.envs(self.nv.ambiente()); }
+        c.spawn()
+    }
+
+    fn inicia_worker(&self, id: u64, placa: bool) -> Option<Canal> {
         let mut d = self.dados();
         if !d.fila.iter().any(|t| t.id == id && t.estado == Convertendo) { return None; } // cancelado antes de comecar
-        let mut f = c.spawn().map_err(|e| eprintln!("worker: {e}")).ok()?;
+        let mut f = self.worker(placa, if placa { "polpa-nvidia.log" } else { "polpa.log" }).map_err(|e| eprintln!("worker: {e}")).ok()?;
         let canal = (f.stdin.take()?, BufReader::new(f.stdout.take()?));
         d.filho = Some(f);
         Some(canal)
@@ -58,6 +68,7 @@ impl Polpa {
 
     fn roda_fila(&self) {
         let mut canal = None;
+        let mut na_placa = false;
         loop {
             let mut d = self.dados();
             let Some(t) = d.fila.iter_mut().find(|t| t.estado == Fila) else {
@@ -68,15 +79,23 @@ impl Polpa {
             (t.estado, t.inicio) = (Convertendo, Some(Instant::now()));
             let (id, pedido) = (t.id, json!({"arq": t.origem, "ocr": t.pedido}));
             drop(d);
-            if canal.is_none() { canal = self.inicia_worker(id); }
-            let r = canal.as_mut().and_then(|c| self.conversa(c, id, &pedido));
-            if r.is_none() { canal = None; para_worker(&mut self.dados()); }
+            let mut placa = self.nv.fase() == Fase::Ligado;
+            let r = loop {
+                if placa != na_placa { canal = None; para_worker(&mut self.dados()); na_placa = placa; }
+                if canal.is_none() { canal = self.inicia_worker(id, placa); }
+                let r = canal.as_mut().and_then(|c| self.conversa(c, id, &pedido));
+                if r.is_none() { canal = None; para_worker(&mut self.dados()); }
+                // a placa pode falhar onde o processador nao falha; sem memoria para um modelo, a conversao vem "parcial"
+                if placa && r.as_ref().is_none_or(|r| r["erro"] == "falha" || r["parcial"] == true) { placa = false; continue; }
+                break r;
+            };
+            if let Some(t) = self.dados().acha(id) { t.placa = placa && t.paginas.is_some(); } // so PDF tem paginas e usa a placa
             self.termina(id, r.unwrap_or(json!({"erro": "falha"})));
         }
     }
 
     /// Manda o pedido e devolve a resposta final; None se o processo morreu ou foi cancelado.
-    fn conversa(&self, (entra, sai): &mut (ChildStdin, BufReader<ChildStdout>), id: u64, pedido: &Value) -> Option<Value> {
+    fn conversa(&self, (entra, sai): &mut Canal, id: u64, pedido: &Value) -> Option<Value> {
         writeln!(entra, "{pedido}").and_then(|_| entra.flush()).ok()?;
         for l in sai.lines() {
             let Ok(v) = serde_json::from_str::<Value>(&l.ok()?) else { continue };
@@ -152,6 +171,22 @@ impl Polpa {
         json!({"novos": novos, "ja": ja})
     }
 
+    /// Baixa o complemento e converte uma pagina de teste na placa. So liga se ela responder.
+    fn instala_nvidia(&self) {
+        let r = self.nv.baixa().map_err(|e| { eprintln!("complemento: {e}"); if e.kind() == std::io::ErrorKind::StorageFull { "espaco" } else { "baixar" } });
+        if self.nv.fase() != Fase::Baixando { return self.nv.remove(); } // cancelado
+        if let Err(e) = r { return self.nv.muda(Fase::Erro(e)); }
+        self.nv.muda(Fase::Testando);
+        let teste = self.pasta.join("teste-nvidia.pdf");
+        let ok = std::fs::write(&teste, include_bytes!("../teste.pdf")).and_then(|_| self.worker(true, "polpa-nvidia.log")).and_then(|mut f| {
+            writeln!(f.stdin.take().unwrap(), "{}", json!({"arq": teste, "ocr": "sim"}))?; // com OCR, para passar por todos os modelos
+            let ok = BufReader::new(f.stdout.take().unwrap()).lines().map_while(Result::ok).any(|l| l.contains("\"md\""));
+            f.wait().map(|_| ok)
+        }).and_then(|ok| if ok { self.nv.liga() } else { Err(std::io::Error::other("a placa nao converteu")) });
+        let _ = std::fs::remove_file(teste);
+        if let Err(e) = ok { eprintln!("complemento: {e}"); self.nv.muda(Fase::Erro("placa")); }
+    }
+
     fn busca_cotacao(&self) {
         // tenta ate ter a de hoje, que o Banco Central publica no comeco da tarde; sem internet, fica a ultima
         loop {
@@ -180,7 +215,7 @@ impl Polpa {
             "/ajuda/en" => return ok("text/html; charset=utf-8", include_str!("../ajuda/en.html").replace("__VERSAO__", env!("CARGO_PKG_VERSION")).into_bytes()),
             "/licencas" => return ok("text/plain; charset=utf-8", include_bytes!("../licencas.txt").to_vec()),
             "/api/site" => match j["url"].as_str() { Some(u) if u.starts_with("https://") && abre(u.as_ref()).is_ok() => json!({"ok": true}), _ => json!({"erro": "abrir"}) },
-            "/api/estado" => { let d = self.dados(); json!({"tokens": d.hist.resumo(), "dolar": d.dolar.json(), "itens": d.fila.iter().map(Item::json).collect::<Value>()}) }
+            "/api/estado" => { let d = self.dados(); json!({"tokens": d.hist.resumo(), "dolar": d.dolar.json(), "nvidia": self.nv.json(), "itens": d.fila.iter().map(Item::json).collect::<Value>()}) }
             "/api/historico" => self.dados().hist.por_sessao(),
             "/api/caminho" => self.varios(&j),
             "/api/escolher" => {
@@ -197,6 +232,14 @@ impl Polpa {
                 let t = |k: &str| j[k].as_str().unwrap_or("OK").to_string();
                 let vivo = self.dados().vivo();
                 if !vivo || app.dialog().message(t("pergunta")).title("Polpa").kind(MessageDialogKind::Warning).buttons(MessageDialogButtons::OkCancelCustom(t("sim"), t("nao"))).blocking_show() { app.exit(0); }
+                json!({"ok": true})
+            }
+            "/api/nvidia" => {
+                if j["liga"] == true {
+                    let p = app.state::<Arc<Polpa>>().inner().clone();
+                    if self.nv.comeca() { std::thread::spawn(move || p.instala_nvidia()); }
+                } else if self.nv.fase() == Fase::Baixando { self.nv.muda(Fase::Cancelando); } // quem baixa ve e apaga
+                else if !matches!(self.nv.fase(), Fase::Testando | Fase::Cancelando) { self.nv.remove(); }
                 json!({"ok": true})
             }
             "/api/parar" => { self.dados().fila.iter_mut().filter(|t| t.estado == Fila).for_each(|t| t.estado = Cancelado); json!({"ok": true}) }
@@ -244,7 +287,7 @@ impl Dados {
         self.ultimo += 1;
         let nome = origem.file_name().unwrap_or_default().to_string_lossy().into_owned();
         self.fila.push(Item { id: self.ultimo, nome, origem, destino, fixo, pedido: pedido.into(), estado: Fila, paginas: None, feitas: 0, ocr: None,
-            inicio: None, segundos: None, erro: None, parcial: false, md: None, poupa: 0 });
+            inicio: None, segundos: None, erro: None, parcial: false, md: None, poupa: 0, placa: false });
     }
 }
 
@@ -303,7 +346,7 @@ fn main() {
             let pasta = app.path().data_dir()?.join("polpa");
             std::fs::create_dir_all(&pasta)?;
             let d = Dados { fila: vec![], ultimo: 0, filho: None, hist: Historico::abre(pasta.join("historico_tokens.jsonl")), dolar: Dolar::abre(pasta.join("cotacao.json")) };
-            let p = Arc::new(Polpa { d: Mutex::new(d), chegou: Condvar::new(), recursos: app.path().resource_dir()?, saida: app.path().home_dir()?.join("Polpa"), pasta });
+            let p = Arc::new(Polpa { d: Mutex::new(d), chegou: Condvar::new(), recursos: app.path().resource_dir()?, saida: app.path().home_dir()?.join("Polpa"), nv: Nvidia::abre(pasta.join("nvidia")), pasta });
             app.manage(p.clone());
             let q = p.clone();
             std::thread::spawn(move || q.roda_fila());

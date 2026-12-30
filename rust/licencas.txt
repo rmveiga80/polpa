@@ -697,6 +697,7 @@ concurrent-queue 2.5.0: Apache-2.0 OR MIT. https://github.com/smol-rs/concurrent
 const-oid 0.10.3: Apache-2.0 OR MIT. https://github.com/RustCrypto/formats
 constant_time_eq 0.6.2: CC0-1.0 OR MIT-0 OR Apache-2.0. https://codeberg.org/cesarb/constant_time_eq
 cookie 0.18.4: MIT OR Apache-2.0. https://github.com/SergioBenitez/cookie-rs
+core-foundation 0.10.1: MIT OR Apache-2.0. https://github.com/servo/core-foundation-rs
 core-foundation-sys 0.8.7: MIT OR Apache-2.0. https://github.com/servo/core-foundation-rs
 core_detect 1.0.0: MIT/Apache-2.0. https://github.com/thomcc/core_detect
 cpubits 0.1.1: MIT OR Apache-2.0. https://github.com/RustCrypto/utils
@@ -872,6 +873,8 @@ itoa 1.0.19: MIT OR Apache-2.0. https://github.com/dtolnay/itoa
 javascriptcore-rs 2.1.0: MIT. https://github.com/tauri-apps/javascriptcore-rs
 javascriptcore-rs-sys 2.1.0: MIT. https://github.com/tauri-apps/javascriptcore-rs
 jni 0.21.1: MIT/Apache-2.0. https://github.com/jni-rs/jni-rs
+jni 0.22.5: MIT OR Apache-2.0. https://github.com/jni-rs/jni-rs
+jni-macros 0.22.5: MIT OR Apache-2.0. https://github.com/jni-rs/jni-rs
 jni-sys 0.3.1: MIT OR Apache-2.0. https://github.com/jni-rs/jni-sys
 jni-sys 0.4.1: MIT OR Apache-2.0. https://github.com/jni-rs/jni-sys
 jni-sys-macros 0.4.1: MIT OR Apache-2.0. https://github.com/jni-rs/jni-sys
@@ -954,6 +957,7 @@ objc2-web-kit 0.3.2: Zlib OR Apache-2.0 OR MIT. https://github.com/madsmtm/objc2
 once_cell 1.21.4: MIT OR Apache-2.0. https://github.com/matklad/once_cell
 onig 6.5.3: MIT. https://github.com/iwillspeak/rust-onig
 onig_sys 69.9.3: MIT. https://github.com/rust-onig/rust-onig
+openssl-probe 0.2.2: MIT OR Apache-2.0. https://github.com/rustls/openssl-probe
 option-ext 0.2.0: MPL-2.0. https://github.com/soc/option-ext.git
 ordered-stream 0.2.1: MIT OR Apache-2.0. https://github.com/z-galaxy/ordered-stream
 ort 2.0.0-rc.15: MIT OR Apache-2.0. https://github.com/pykeio/ort
@@ -1025,15 +1029,21 @@ rustc-hash 2.1.5: Apache-2.0 OR MIT. https://github.com/rust-lang/rustc-hash
 rustc_version 0.4.1: MIT OR Apache-2.0. https://github.com/djc/rustc-version-rs
 rustix 1.1.7: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT. https://github.com/bytecodealliance/rustix
 rustls 0.23.49: Apache-2.0 OR ISC OR MIT. https://github.com/rustls/rustls
+rustls-native-certs 0.8.5: Apache-2.0 OR ISC OR MIT. https://github.com/rustls/rustls-native-certs
 rustls-pki-types 1.16.0: MIT OR Apache-2.0. https://github.com/rustls/pki-types
+rustls-platform-verifier 0.7.1: MIT OR Apache-2.0. https://github.com/rustls/rustls-platform-verifier
+rustls-platform-verifier-android 0.2.0: MIT OR Apache-2.0. https://github.com/rustls/rustls-platform-verifier
 rustls-webpki 0.103.17: ISC. https://github.com/rustls/webpki
 rustversion 1.0.23: MIT OR Apache-2.0. https://github.com/dtolnay/rustversion
 ryu 1.0.23: Apache-2.0 OR BSL-1.0. https://github.com/dtolnay/ryu
 same-file 1.0.6: Unlicense/MIT. https://github.com/BurntSushi/same-file
+schannel 0.1.31: MIT. https://github.com/steffengy/schannel-rs
 schemars 0.8.22: MIT. https://github.com/GREsau/schemars
 schemars_derive 0.8.22: MIT. https://github.com/GREsau/schemars
 scopeguard 1.2.0: MIT OR Apache-2.0. https://github.com/bluss/scopeguard
 scraper 0.29.0: ISC. https://github.com/rust-scraper/scraper
+security-framework 3.7.0: MIT OR Apache-2.0. https://github.com/kornelski/rust-security-framework
+security-framework-sys 2.17.0: MIT OR Apache-2.0. https://github.com/kornelski/rust-security-framework
 selectors 0.41.0: MPL-2.0. https://github.com/servo/stylo
 semver 1.0.28: MIT OR Apache-2.0. https://github.com/dtolnay/semver
 serde 1.0.230: MIT OR Apache-2.0. https://github.com/serde-rs/serde
@@ -1055,6 +1065,7 @@ sha2 0.11.3: MIT OR Apache-2.0. https://github.com/RustCrypto/hashes
 shlex 2.0.1: MIT OR Apache-2.0. https://github.com/comex/rust-shlex
 signal-hook-registry 1.4.9: MIT OR Apache-2.0. https://github.com/vorner/signal-hook
 simd-adler32 0.3.10: MIT. https://github.com/mcountryman/simd-adler32
+simd_cesu8 1.2.1: Apache-2.0 OR MIT. https://github.com/seancroach/simd_cesu8
 simdutf8 0.1.5: MIT OR Apache-2.0. https://github.com/rusticstuff/simdutf8
 simplecss 0.2.2: Apache-2.0 OR MIT. https://github.com/linebender/simplecss
 siphasher 1.0.6: MIT OR Apache-2.0. https://github.com/jedisct1/rust-siphash
@@ -1189,6 +1200,7 @@ web-time 1.1.0: MIT OR Apache-2.0. https://github.com/daxpedda/web-time
 web_atoms 0.3.0: MIT OR Apache-2.0. https://github.com/servo/html5ever
 webkit2gtk 3.1.0: MIT. https://github.com/tauri-apps/webkit2gtk-rs
 webkit2gtk-sys 3.1.0: MIT. https://github.com/tauri-apps/webkit2gtk-rs
+webpki-root-certs 1.0.12: CDLA-Permissive-2.0. https://github.com/rustls/webpki-roots
 webpki-roots 1.0.12: CDLA-Permissive-2.0. https://github.com/rustls/webpki-roots
 webview2-com 0.39.1: MIT. https://github.com/wravery/webview2-rs
 webview2-com-macros 0.8.1: MIT. https://github.com/wravery/webview2-rs
@@ -1208,6 +1220,7 @@ windows-future 0.3.2: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
 windows-implement 0.60.2: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
 windows-interface 0.59.3: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
 windows-link 0.2.1: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
+windows-link 0.100.0: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
 windows-link 0.101.0: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
 windows-numerics 0.3.1: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
 windows-result 0.4.1: MIT OR Apache-2.0. https://github.com/microsoft/windows-rs
@@ -1289,6 +1302,8 @@ djvu-zp 0.45.0: MIT. Autores: ver o repositório
 dlopen2 0.8.2: MIT. Autores: Szymon Wieloch <szymon.wieloch@gmail.com>, Ahmed Masud <ahmed.masud@saf.ai>, OpenByte <development.openbyte@gmail.com>
 dlopen2_derive 0.4.3: MIT. Autores: Szymon Wieloch <szymon.wieloch@gmail.com>, OpenByte <development.openbyte@gmail.com>
 hashify 0.2.9: Apache-2.0 OR MIT. Autores: Stalwart Labs <hello@stalw.art>
+jni 0.22.5: MIT OR Apache-2.0. Autores: jni team
+jni-macros 0.22.5: MIT OR Apache-2.0. Autores: ver o repositório
 jni-sys-macros 0.4.1: MIT OR Apache-2.0. Autores: Robert Bragg <robert@sixbynine.org>
 libappindicator-sys 0.10.0: Apache-2.0 OR MIT. Autores: ver o repositório
 mail-parser 0.11.9: Apache-2.0 OR MIT. Autores: Stalwart Labs <hello@stalw.art>
@@ -1316,6 +1331,7 @@ objc2-user-notifications 0.3.2: Zlib OR Apache-2.0 OR MIT. Autores: ver o reposi
 objc2-web-kit 0.3.2: Zlib OR Apache-2.0 OR MIT. Autores: ver o repositório
 r-efi 5.3.0: MIT OR Apache-2.0 OR LGPL-2.1-or-later. Autores: ver o repositório
 r-efi 7.2.0: MIT OR Apache-2.0 OR LGPL-2.1-or-later. Autores: ver o repositório
+rustls-platform-verifier-android 0.2.0: MIT OR Apache-2.0. Autores: ver o repositório
 selectors 0.41.0: MPL-2.0. Autores: The Servo Project Developers
 symphonia 0.5.5: MPL-2.0. Autores: Philip Deljanov <philip.deljanov@gmail.com>
 symphonia-bundle-flac 0.5.5: MPL-2.0. Autores: Philip Deljanov <philip.deljanov@gmail.com>
@@ -1972,7 +1988,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 ================================================================================
-adler2 2.0.1, anyhow 1.0.105, async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0, async-signal 0.2.15, async-task 4.8.0, async-trait 0.1.95, atomic-waker 1.1.2, blocking 1.7.0, camino 1.2.6, cargo-platform 0.3.5, cargo_metadata 0.23.1, concurrent-queue 2.5.0, displaydoc 0.2.7, dtoa 1.0.11, dyn-clone 1.0.20, endi 1.1.1, erased-serde 0.4.12, event-listener 5.4.2, event-listener-strategy 0.5.4, fast-float2 0.2.4, fastrand 2.5.0, futures-lite 2.7.0, hermit-abi 0.5.3, itoa 1.0.19, lazy_static 1.5.1, linux-raw-sys 0.12.1, minimal-lexical 0.2.1, monostate 0.1.18, monostate-impl 0.1.18, num_enum 0.7.7, num_enum_derive 0.7.7, once_cell 1.21.4, ordered-stream 0.2.1, parking 2.2.1, paste 1.0.15, pastey 0.2.4, pin-project-lite 0.2.19, piper 0.2.5, polling 3.12.0, portable-atomic 1.15.0, portable-atomic-util 0.2.8, proc-macro-crate 3.5.0, proc-macro2 1.0.113, quote 1.0.47, rustc-hash 2.1.5, rustix 1.1.7, rustversion 1.0.23, semver 1.0.28, serde 1.0.230, serde-untagged 0.1.9, serde_core 1.0.230, serde_derive 1.0.230, serde_derive_internals 0.29.1, serde_json 1.0.157, serde_repr 0.1.21, servo_arc 0.5.0, syn 2.0.119, syn 3.0.12, system-deps 7.0.8, system-deps 9.0.1, thiserror 1.0.69, thiserror 2.0.27, thiserror-impl 1.0.69, thiserror-impl 2.0.27, typed-path 0.13.0, typeid 1.0.3, unicode-ident 1.0.27, utf8-zero 0.8.1, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, wasm-streams 0.5.0, wit-bindgen 0.57.1, x11 2.21.0, x11-dl 2.21.0, zmij 1.0.23, zvariant_utils 4.2.1
+adler2 2.0.1, anyhow 1.0.105, async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0, async-signal 0.2.15, async-task 4.8.0, async-trait 0.1.95, atomic-waker 1.1.2, blocking 1.7.0, camino 1.2.6, cargo-platform 0.3.5, cargo_metadata 0.23.1, concurrent-queue 2.5.0, displaydoc 0.2.7, dtoa 1.0.11, dyn-clone 1.0.20, endi 1.1.1, erased-serde 0.4.12, event-listener 5.4.2, event-listener-strategy 0.5.4, fast-float2 0.2.4, fastrand 2.5.0, futures-lite 2.7.0, hermit-abi 0.5.3, itoa 1.0.19, lazy_static 1.5.1, linux-raw-sys 0.12.1, minimal-lexical 0.2.1, monostate 0.1.18, monostate-impl 0.1.18, num_enum 0.7.7, num_enum_derive 0.7.7, once_cell 1.21.4, ordered-stream 0.2.1, parking 2.2.1, paste 1.0.15, pastey 0.2.4, pin-project-lite 0.2.19, piper 0.2.5, polling 3.12.0, portable-atomic 1.15.0, portable-atomic-util 0.2.8, proc-macro-crate 3.5.0, proc-macro2 1.0.113, quote 1.0.47, rustc-hash 2.1.5, rustix 1.1.7, rustversion 1.0.23, semver 1.0.28, serde 1.0.230, serde-untagged 0.1.9, serde_core 1.0.230, serde_derive 1.0.230, serde_derive_internals 0.29.1, serde_json 1.0.157, serde_repr 0.1.21, servo_arc 0.5.0, simd_cesu8 1.2.1, syn 2.0.119, syn 3.0.12, system-deps 7.0.8, system-deps 9.0.1, thiserror 1.0.69, thiserror 2.0.27, thiserror-impl 1.0.69, thiserror-impl 2.0.27, typed-path 0.13.0, typeid 1.0.3, unicode-ident 1.0.27, utf8-zero 0.8.1, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, wasm-streams 0.5.0, wit-bindgen 0.57.1, x11 2.21.0, x11-dl 2.21.0, zmij 1.0.23, zvariant_utils 4.2.1
 ================================================================================
 
 Permission is hereby granted, free of charge, to any
@@ -2808,7 +2824,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ================================================================================
-arrayvec 0.7.9, async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0, async-signal 0.2.15, async-task 4.8.0, atomic-waker 1.1.2, autocfg 1.5.2, base64 0.13.1, base64 0.21.7, base64 0.22.1, base64 0.23.1, bitflags 1.3.2, bitflags 2.13.3, blocking 1.7.0, bumpalo 3.20.4, camino 1.2.6, cc 1.16.0, cfg-if 1.0.5, cmake 0.1.58, concurrent-queue 2.5.0, core-foundation-sys 0.8.7, core_detect 1.0.0, crossbeam-channel 0.5.17, crossbeam-deque 0.8.8, crossbeam-epoch 0.9.21, crossbeam-utils 0.8.23, data-url 0.3.2, displaydoc 0.2.7, either 1.19.0, equivalent 1.0.3, errno 0.3.15, euclid 0.22.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, filetime 0.2.30, find-msvc-tools 0.1.18, flate2 1.2.0, fnv 1.0.7, form_urlencoded 1.2.3, futures-lite 2.7.0, getopts 0.2.24, gif 0.14.2, glob 0.3.4, hashbrown 0.12.3, hashbrown 0.17.2, heck 0.5.0, hermit-abi 0.5.3, html5ever 0.40.1, httparse 1.10.1, idna 1.1.0, idna_adapter 1.2.2, indexmap 1.9.3, indexmap 2.15.0, itertools 0.11.0, itertools 0.12.1, jni 0.21.1, jobserver 0.1.36, js-sys 0.3.108, keyboard-types 0.8.3, lazy_static 1.5.1, libappindicator 0.10.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, markup5ever 0.40.0, matrixmultiply 0.3.11, mime 0.3.18, muda 0.22.3, ndarray 0.17.2, num-complex 0.4.6, num-integer 0.1.47, num-traits 0.2.19, once_cell 1.21.4, ordered-stream 0.2.1, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, pkg-config 0.3.34, png 0.18.1, polling 3.12.0, rawpointer 0.2.1, rayon 1.12.0, rayon-cond 0.3.0, rayon-core 1.13.0, regex 1.13.2, regex-automata 0.4.19, regex-syntax 0.8.12, roxmltree 0.20.0, roxmltree 0.21.3, rustc_version 0.4.1, rustix 1.1.7, rustls 0.23.49, scopeguard 1.2.0, serde_with 3.25.0, serde_with_macros 3.25.0, servo_arc 0.5.0, signal-hook-registry 1.4.9, simplecss 0.2.2, smallvec 1.16.7, socket2 0.6.7, stable_deref_trait 1.2.1, string_cache 0.11.0, string_cache_codegen 0.11.2, svgtypes 0.16.2, system-deps 7.0.8, system-deps 9.0.1, tao-macros 0.1.4, tar 0.4.47, tempfile 3.27.0, tendril 0.5.1, tray-icon 0.27.0, unicase 2.10.0, unicode-bidi 0.3.18, unicode-normalization 0.1.26, unicode-normalization-alignments 0.1.12, unicode-properties 0.1.5, unicode-segmentation 1.14.0, unicode-vo 0.1.0, unicode-width 0.2.3, url 2.5.9, uuid 1.30.0, version_check 0.9.5, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, wasm-bindgen 0.2.131, wasm-bindgen-futures 0.4.81, wasm-bindgen-macro 0.2.131, wasm-bindgen-macro-support 0.2.131, wasm-bindgen-shared 0.2.131, web-sys 0.3.108, web_atoms 0.3.0, weezl 0.1.12, weezl 0.2.1, window-vibrancy 0.8.1, wit-bindgen 0.57.1, wry 0.58.3, xattr 1.7.0
+arrayvec 0.7.9, async-channel 2.5.0, async-executor 1.14.1, async-io 2.7.0, async-lock 3.5.0, async-process 2.6.0, async-recursion 1.2.0, async-signal 0.2.15, async-task 4.8.0, atomic-waker 1.1.2, autocfg 1.5.2, base64 0.13.1, base64 0.21.7, base64 0.22.1, base64 0.23.1, bitflags 1.3.2, bitflags 2.13.3, blocking 1.7.0, bumpalo 3.20.4, camino 1.2.6, cc 1.16.0, cfg-if 1.0.5, cmake 0.1.58, concurrent-queue 2.5.0, core-foundation 0.10.1, core-foundation-sys 0.8.7, core_detect 1.0.0, crossbeam-channel 0.5.17, crossbeam-deque 0.8.8, crossbeam-epoch 0.9.21, crossbeam-utils 0.8.23, data-url 0.3.2, displaydoc 0.2.7, either 1.19.0, equivalent 1.0.3, errno 0.3.15, euclid 0.22.14, event-listener 5.4.2, event-listener-strategy 0.5.4, fastrand 2.5.0, filetime 0.2.30, find-msvc-tools 0.1.18, flate2 1.2.0, fnv 1.0.7, form_urlencoded 1.2.3, futures-lite 2.7.0, getopts 0.2.24, gif 0.14.2, glob 0.3.4, hashbrown 0.12.3, hashbrown 0.17.2, heck 0.5.0, hermit-abi 0.5.3, html5ever 0.40.1, httparse 1.10.1, idna 1.1.0, idna_adapter 1.2.2, indexmap 1.9.3, indexmap 2.15.0, itertools 0.11.0, itertools 0.12.1, jni 0.21.1, jobserver 0.1.36, js-sys 0.3.108, keyboard-types 0.8.3, lazy_static 1.5.1, libappindicator 0.10.0, linux-raw-sys 0.12.1, lock_api 0.4.14, log 0.4.35, markup5ever 0.40.0, matrixmultiply 0.3.11, mime 0.3.18, muda 0.22.3, ndarray 0.17.2, num-complex 0.4.6, num-integer 0.1.47, num-traits 0.2.19, once_cell 1.21.4, openssl-probe 0.2.2, ordered-stream 0.2.1, parking 2.2.1, parking_lot 0.12.5, parking_lot_core 0.9.12, percent-encoding 2.3.2, piper 0.2.5, pkg-config 0.3.34, png 0.18.1, polling 3.12.0, rawpointer 0.2.1, rayon 1.12.0, rayon-cond 0.3.0, rayon-core 1.13.0, regex 1.13.2, regex-automata 0.4.19, regex-syntax 0.8.12, roxmltree 0.20.0, roxmltree 0.21.3, rustc_version 0.4.1, rustix 1.1.7, rustls 0.23.49, rustls-native-certs 0.8.5, scopeguard 1.2.0, security-framework 3.7.0, security-framework-sys 2.17.0, serde_with 3.25.0, serde_with_macros 3.25.0, servo_arc 0.5.0, signal-hook-registry 1.4.9, simd_cesu8 1.2.1, simplecss 0.2.2, smallvec 1.16.7, socket2 0.6.7, stable_deref_trait 1.2.1, string_cache 0.11.0, string_cache_codegen 0.11.2, svgtypes 0.16.2, system-deps 7.0.8, system-deps 9.0.1, tao-macros 0.1.4, tar 0.4.47, tempfile 3.27.0, tendril 0.5.1, tray-icon 0.27.0, unicase 2.10.0, unicode-bidi 0.3.18, unicode-normalization 0.1.26, unicode-normalization-alignments 0.1.12, unicode-properties 0.1.5, unicode-segmentation 1.14.0, unicode-vo 0.1.0, unicode-width 0.2.3, url 2.5.9, uuid 1.30.0, version_check 0.9.5, wasi 0.11.1+wasi-snapshot-preview1, wasip2 1.0.4+wasi-0.2.12, wasm-bindgen 0.2.131, wasm-bindgen-futures 0.4.81, wasm-bindgen-macro 0.2.131, wasm-bindgen-macro-support 0.2.131, wasm-bindgen-shared 0.2.131, web-sys 0.3.108, web_atoms 0.3.0, weezl 0.1.12, weezl 0.2.1, window-vibrancy 0.8.1, wit-bindgen 0.57.1, wry 0.58.3, xattr 1.7.0
 ================================================================================
 
 Apache License
@@ -4974,7 +4990,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-cc 1.16.0, cfg-if 1.0.5, cmake 0.1.58, filetime 0.2.30, find-msvc-tools 0.1.18, jobserver 0.1.36, js-sys 0.3.108, pkg-config 0.3.34, socket2 0.6.7, wasm-bindgen 0.2.131, wasm-bindgen-futures 0.4.81, wasm-bindgen-macro 0.2.131, wasm-bindgen-macro-support 0.2.131, wasm-bindgen-shared 0.2.131, web-sys 0.3.108
+cc 1.16.0, cfg-if 1.0.5, cmake 0.1.58, filetime 0.2.30, find-msvc-tools 0.1.18, jobserver 0.1.36, js-sys 0.3.108, openssl-probe 0.2.2, pkg-config 0.3.34, socket2 0.6.7, wasm-bindgen 0.2.131, wasm-bindgen-futures 0.4.81, wasm-bindgen-macro 0.2.131, wasm-bindgen-macro-support 0.2.131, wasm-bindgen-shared 0.2.131, web-sys 0.3.108
 ================================================================================
 
 Copyright (c) 2014 Alex Crichton
@@ -5576,7 +5592,7 @@ notice may not be copied, modified, or distributed except
 according to those terms.
 
 ================================================================================
-chardetng 1.0.0, cmov 0.5.4, codepage 0.1.3, ctutils 0.4.9, embed_plist 1.2.2, encoding_rs 0.8.44, esaxx-rs 0.1.10, kurbo 0.13.2, lzma-rust2 0.15.8, multiversion_no_op 1.0.0, ort 2.0.0-rc.15, ort-sys 2.0.0-rc.15, polycool 0.4.0, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, siphasher 1.0.6, spm_precompiled 0.1.4, tinyvec 1.13.3, tokenizers 0.20.4, ureq 3.6.1, ureq-proto 0.7.3, utf8_iter 1.1.0, utf_types 1.0.0, zeroize 1.9.2, zeroize_derive 1.5.0, zune-core 0.5.6, zune-jpeg 0.5.19
+chardetng 1.0.0, cmov 0.5.4, codepage 0.1.3, ctutils 0.4.9, embed_plist 1.2.2, encoding_rs 0.8.44, esaxx-rs 0.1.10, kurbo 0.13.2, lzma-rust2 0.15.8, multiversion_no_op 1.0.0, ort 2.0.0-rc.15, ort-sys 2.0.0-rc.15, polycool 0.4.0, rustls-platform-verifier 0.7.1, serialize-to-javascript 0.1.2, serialize-to-javascript-impl 0.1.2, siphasher 1.0.6, spm_precompiled 0.1.4, tinyvec 1.13.3, tokenizers 0.20.4, ureq 3.6.1, ureq-proto 0.7.3, utf8_iter 1.1.0, utf_types 1.0.0, zeroize 1.9.2, zeroize_derive 1.5.0, zune-core 0.5.6, zune-jpeg 0.5.19
 ================================================================================
 
 Apache License
@@ -6595,7 +6611,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-core-foundation-sys 0.8.7, euclid 0.22.14, string_cache 0.11.0, string_cache_codegen 0.11.2
+core-foundation 0.10.1, core-foundation-sys 0.8.7, euclid 0.22.14, string_cache 0.11.0, string_cache_codegen 0.11.2
 ================================================================================
 
 Copyright (c) 2012-2013 Mozilla Foundation
@@ -17709,7 +17725,7 @@ is licensed under:
 at your option.
 
 ================================================================================
-rustls 0.23.49
+rustls 0.23.49, rustls-native-certs 0.8.5
 ================================================================================
 
 ISC License (ISC)
@@ -17729,7 +17745,7 @@ ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 ================================================================================
-rustls 0.23.49
+rustls 0.23.49, rustls-native-certs 0.8.5
 ================================================================================
 
 Copyright (c) 2016 Joseph Birr-Pixton <jpixton@gmail.com>
@@ -17757,6 +17773,20 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+================================================================================
+rustls-native-certs 0.8.5
+================================================================================
+
+Rustls is distributed under the following three licenses:
+
+- Apache License version 2.0.
+- MIT license.
+- ISC license.
+
+These are included as LICENSE-APACHE, LICENSE-MIT and LICENSE-ISC
+respectively.  You may use this software under the terms of any
+of these licenses, at your option.
 
 ================================================================================
 rustls-pki-types 1.16.0
@@ -17995,6 +18025,32 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ================================================================================
+rustls-platform-verifier 0.7.1
+================================================================================
+
+MIT License
+
+Copyright (c) 2022 1Password
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
 rustls-webpki 0.103.17
 ================================================================================
 
@@ -18073,6 +18129,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 ================================================================================
+schannel 0.1.31
+================================================================================
+
+Copyright (c) 2015 steffengy
+Portions of `src/link.rs` copyright (c) Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================================================================================
 schemars 0.8.22, schemars_derive 0.8.22
 ================================================================================
 
@@ -18147,6 +18216,31 @@ ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
 WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+================================================================================
+security-framework 3.7.0, security-framework-sys 2.17.0
+================================================================================
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Steven Fackler
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
 serde_spanned 1.1.3, toml 1.2.3+spec-1.1.0, toml_datetime 1.1.3+spec-1.1.0, toml_edit 0.25.22+spec-1.1.0, toml_parser 1.1.7+spec-1.1.0, toml_writer 1.2.0+spec-1.1.0
@@ -20889,7 +20983,7 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-webpki-roots 1.0.12
+webpki-root-certs 1.0.12, webpki-roots 1.0.12
 ================================================================================
 
 # Community Data License Agreement - Permissive - Version 2.0
@@ -21309,7 +21403,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/window-vibrancy.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ================================================================================
-windows 0.62.2, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.45.0, windows-sys 0.52.0, windows-sys 0.61.2, windows-targets 0.42.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7, windows_aarch64_gnullvm 0.42.2, windows_aarch64_gnullvm 0.52.6, windows_aarch64_msvc 0.42.2, windows_aarch64_msvc 0.52.6, windows_i686_gnu 0.42.2, windows_i686_gnu 0.52.6, windows_i686_gnullvm 0.52.6, windows_i686_msvc 0.42.2, windows_i686_msvc 0.52.6, windows_x86_64_gnu 0.42.2, windows_x86_64_gnu 0.52.6, windows_x86_64_gnullvm 0.42.2, windows_x86_64_gnullvm 0.52.6, windows_x86_64_msvc 0.42.2, windows_x86_64_msvc 0.52.6
+windows 0.62.2, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.100.0, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.45.0, windows-sys 0.52.0, windows-sys 0.61.2, windows-targets 0.42.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7, windows_aarch64_gnullvm 0.42.2, windows_aarch64_gnullvm 0.52.6, windows_aarch64_msvc 0.42.2, windows_aarch64_msvc 0.52.6, windows_i686_gnu 0.42.2, windows_i686_gnu 0.52.6, windows_i686_gnullvm 0.52.6, windows_i686_msvc 0.42.2, windows_i686_msvc 0.52.6, windows_x86_64_gnu 0.42.2, windows_x86_64_gnu 0.52.6, windows_x86_64_gnullvm 0.42.2, windows_x86_64_gnullvm 0.52.6, windows_x86_64_msvc 0.42.2, windows_x86_64_msvc 0.52.6
 ================================================================================
 
 Apache License
@@ -21515,7 +21609,7 @@ Apache License
    limitations under the License.
 
 ================================================================================
-windows 0.62.2, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.45.0, windows-sys 0.52.0, windows-sys 0.61.2, windows-targets 0.42.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7, windows_aarch64_gnullvm 0.42.2, windows_aarch64_gnullvm 0.52.6, windows_aarch64_msvc 0.42.2, windows_aarch64_msvc 0.52.6, windows_i686_gnu 0.42.2, windows_i686_gnu 0.52.6, windows_i686_gnullvm 0.52.6, windows_i686_msvc 0.42.2, windows_i686_msvc 0.52.6, windows_x86_64_gnu 0.42.2, windows_x86_64_gnu 0.52.6, windows_x86_64_gnullvm 0.42.2, windows_x86_64_gnullvm 0.52.6, windows_x86_64_msvc 0.42.2, windows_x86_64_msvc 0.52.6
+windows 0.62.2, windows-collections 0.3.2, windows-core 0.62.2, windows-future 0.3.2, windows-implement 0.60.2, windows-interface 0.59.3, windows-link 0.100.0, windows-link 0.101.0, windows-link 0.2.1, windows-numerics 0.3.1, windows-result 0.4.1, windows-strings 0.5.1, windows-sys 0.101.0, windows-sys 0.45.0, windows-sys 0.52.0, windows-sys 0.61.2, windows-targets 0.42.2, windows-targets 0.52.6, windows-threading 0.2.1, windows-version 0.1.7, windows_aarch64_gnullvm 0.42.2, windows_aarch64_gnullvm 0.52.6, windows_aarch64_msvc 0.42.2, windows_aarch64_msvc 0.52.6, windows_i686_gnu 0.42.2, windows_i686_gnu 0.52.6, windows_i686_gnullvm 0.52.6, windows_i686_msvc 0.42.2, windows_i686_msvc 0.52.6, windows_x86_64_gnu 0.42.2, windows_x86_64_gnu 0.52.6, windows_x86_64_gnullvm 0.42.2, windows_x86_64_gnullvm 0.52.6, windows_x86_64_msvc 0.42.2, windows_x86_64_msvc 0.52.6
 ================================================================================
 
 MIT License

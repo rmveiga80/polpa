@@ -30,10 +30,12 @@ O Polpa está sendo refeito em Rust, na pasta [rust](rust/): um instalador só, 
 ```bash
 sudo apt install libwebkit2gtk-4.1-dev librsvg2-dev   # além do Rust e do Node
 git clone https://github.com/rmveiga80/polpa
-polpa/rust/monta-deb.sh   # gera polpa/rust/target/polpa_0.1.0_amd64.deb
+polpa/rust/monta-deb.sh   # gera o .deb em polpa/rust/target
 ```
 
 Nessa versão, os textos ficam sempre ao lado do original (pasta vira "nome - MD"), e a ajuda completa, com as licenças, está no botão **Ajuda**. A lista das bibliotecas usadas e seus textos de licença está em [rust/licencas.txt](rust/licencas.txt).
+
+Com uma placa NVIDIA, a tela oferece um complemento opcional de 2,2 GB que passa parte da conversão de PDFs para ela. Ele não faz parte do Polpa: é baixado da NVIDIA, da Microsoft e do docling.rs só quando a pessoa pede, e as bibliotecas da NVIDIA têm licença própria, não livre.
 
 O restante desta página descreve a versão atual, em Python.
 

@@ -1,4 +1,4 @@
-<nav aria-label="Help topics"><a href="#a-comeco">Getting started</a><a href="#a-pasta">Where the texts go</a><a href="#a-ocr">Scanned PDFs</a><a href="#a-qualidade">Tables and quality</a><a href="#a-fila">Queue and speed</a><a href="#a-tokens">Tokens saved</a><a href="#a-privado">Privacy</a><a href="#a-problemas">Common problems</a><a href="#a-licencas">Licenses and credits</a><a href="#a-sobre">About</a></nav>
+<nav aria-label="Help topics"><a href="#a-comeco">Getting started</a><a href="#a-pasta">Where the texts go</a><a href="#a-ocr">Scanned PDFs</a><a href="#a-qualidade">Tables and quality</a><a href="#a-fila">Queue and speed</a><a href="#a-nvidia">NVIDIA card</a><a href="#a-tokens">Tokens saved</a><a href="#a-privado">Privacy</a><a href="#a-problemas">Common problems</a><a href="#a-licencas">Licenses and credits</a><a href="#a-sobre">About</a></nav>
 <article>
 <h2>Help</h2>
 <p>Polpa turns PDF, DOCX and EPUB into Markdown, plain text that Claude and other AIs read using fewer tokens. Everything happens on this computer.</p>
@@ -22,13 +22,19 @@
 <p>Files are converted one at a time. Speed depends on the computer and the content, and pages that are scanned or full of tables take longer.</p>
 <ul><li><strong>Cancel</strong> stops a file at once, and <strong>Try again</strong> restarts it.</li><li><strong>Empty queue</strong> removes whatever has not started.</li><li>On the first conversion, Polpa loads its models and uses more than 1 GB of memory. It frees that memory after 10 idle minutes.</li></ul>
 
+<h3 id="a-nvidia">NVIDIA card</h3>
+<p>Polpa works well without a graphics card. If the computer has an NVIDIA card, the main screen offers an <strong>optional add-on</strong> that hands part of the PDF work to it. It helps most with many files in a row. A single file may even take longer, because the card needs time to start. DOCX and EPUB do not change.</p>
+<ul><li>It is a 2.2 GB download and takes about 3.2 GB on disk, in <strong>~/.local/share/polpa/nvidia</strong>.</li><li>It works on Linux, from the GTX 900 series on, with driver 525 or newer.</li><li>After the download, Polpa tests the card and only turns it on if it responds. If it fails on a file, the processor takes over.</li><li><strong>Remove add-on</strong> deletes everything and goes back to normal.</li></ul>
+<p>If the card does not show on the main screen, install the recommended driver (on Linux Mint, in <strong>Driver Manager</strong>), restart the computer and open Polpa again.</p>
+<p>The add-on is not part of Polpa and is not free software. It downloads from PyPI, where NVIDIA and Microsoft publish these libraries, and from the docling.rs GitHub page. By downloading it, you accept NVIDIA's licenses for <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> and <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a>.</p>
+
 <h3 id="a-tokens">Tokens saved</h3>
 <p>When Claude receives a PDF, it reads the text and also an image of every page. Markdown does without the image, at about 1,560 tokens. That is the sum shown, an estimate for each time you use the text instead of the PDF.</p>
 <ul><li>For scans, the recognized text is subtracted.</li><li>DOCX and EPUB add nothing, because they would go as text anyway.</li><li>In the all-time total, each file counts once.</li></ul>
 <p>The money value uses the Claude API input price for the chosen model, checked on Dec 30, 2026. On a Claude subscription you don't pay per token: the savings give you more use, not money.</p>
 
 <h3 id="a-privado">Privacy</h3>
-<p>No document leaves this computer, and conversion works offline. Polpa only goes online to look up the dollar rate at the Central Bank of Brazil, and sends nothing of yours.</p>
+<p>No document leaves this computer, and conversion works offline. Polpa only goes online to look up the dollar rate at the Central Bank of Brazil, sending nothing of yours, and to download the NVIDIA add-on if you ask for it.</p>
 <p>It keeps the name, size and page count of converted files for the history. On Linux this is in <strong>~/.local/share/polpa</strong>; deleting <strong>historico_tokens.jsonl</strong> resets the total.</p>
 
 <h3 id="a-problemas">Common problems</h3>
@@ -46,6 +52,7 @@
 <tr><td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td><td>Microsoft</td><td>MIT</td></tr>
 <tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a>, the window</td><td>Tauri Programme</td><td>MIT or Apache 2.0</td></tr>
 <tr><td>Familjen Grotesk and Literata typefaces</td><td>Their authors, named in the license</td><td>SIL OFL 1.1</td></tr>
+<tr><td>NVIDIA add-on, optional and downloaded separately: <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> and <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a></td><td>NVIDIA</td><td>NVIDIA's own licenses, not free software</td></tr>
 <tr><td>Other Rust libraries</td><td>Named in the full texts</td><td>MIT, Apache 2.0, BSD, MPL 2.0 and other free licenses</td></tr></table>
 <p>Under Polpa's license, anyone may use, copy, change and distribute the program, even for sale, as long as the license notices are kept. It comes without warranty. The license does not grant the right to use the Polpa name and logo as the brand of another product.</p>
 <p>Polpa only converts. Rights to the books and documents remain with their authors.</p>

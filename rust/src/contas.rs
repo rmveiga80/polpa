@@ -87,10 +87,13 @@ impl Dolar {
     }
 }
 
+/// Os certificados do sistema, para funcionar tambem em redes de empresa.
+pub fn certificados() -> ureq::tls::TlsConfig { ureq::tls::TlsConfig::builder().root_certs(ureq::tls::RootCerts::PlatformVerifier).build() }
+
 pub fn hoje() -> String { chrono::Local::now().format("%d/%m/%Y").to_string() }
 
 pub fn consulta_cotacao() -> Option<(f64, String)> {
-    let corpo = ureq::get(URL_COTACAO).config().timeout_global(Some(Duration::from_secs(15))).build().call()
+    let corpo = ureq::get(URL_COTACAO).config().tls_config(certificados()).timeout_global(Some(Duration::from_secs(15))).build().call()
         .and_then(|mut r| r.body_mut().with_config().limit(10_000).read_to_string()).map_err(|e| eprintln!("cotacao: {e}")).ok()?;
     le_cotacao(&corpo)
 }

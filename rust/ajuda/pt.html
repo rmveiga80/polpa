@@ -1,4 +1,4 @@
-<nav aria-label="Assuntos da ajuda"><a href="#a-comeco">Como começar</a><a href="#a-pasta">Onde ficam os textos</a><a href="#a-ocr">PDFs escaneados</a><a href="#a-qualidade">Tabelas e qualidade</a><a href="#a-fila">Fila e demora</a><a href="#a-tokens">Tokens poupados</a><a href="#a-privado">Privacidade</a><a href="#a-problemas">Problemas comuns</a><a href="#a-licencas">Licenças e créditos</a><a href="#a-sobre">Sobre</a></nav>
+<nav aria-label="Assuntos da ajuda"><a href="#a-comeco">Como começar</a><a href="#a-pasta">Onde ficam os textos</a><a href="#a-ocr">PDFs escaneados</a><a href="#a-qualidade">Tabelas e qualidade</a><a href="#a-fila">Fila e demora</a><a href="#a-nvidia">Placa NVIDIA</a><a href="#a-tokens">Tokens poupados</a><a href="#a-privado">Privacidade</a><a href="#a-problemas">Problemas comuns</a><a href="#a-licencas">Licenças e créditos</a><a href="#a-sobre">Sobre</a></nav>
 <article>
 <h2>Ajuda</h2>
 <p>O Polpa transforma PDF, DOCX e EPUB em Markdown, um texto simples que o Claude e outras IAs leem gastando menos tokens. Tudo acontece neste computador.</p>
@@ -22,13 +22,19 @@
 <p>Os arquivos são convertidos um por vez. O tempo depende do computador e do conteúdo, e páginas com muitas tabelas ou escaneadas demoram mais.</p>
 <ul><li><strong>Cancelar</strong> interrompe o arquivo na hora, e <strong>Tentar de novo</strong> recomeça.</li><li><strong>Esvaziar fila</strong> tira o que ainda não começou.</li><li>Na primeira conversão, o Polpa carrega os modelos e usa mais de 1 GB de memória. Ele a libera depois de 10 minutos parado.</li></ul>
 
+<h3 id="a-nvidia">Placa NVIDIA</h3>
+<p>O Polpa funciona bem sem placa de vídeo. Se o computador tem uma placa NVIDIA, a tela oferece um <strong>complemento opcional</strong> que passa parte do trabalho dos PDFs para ela. Ele ajuda mais em muitos arquivos seguidos. Em um arquivo só, pode até demorar mais, porque a placa leva um tempo para começar. DOCX e EPUB não mudam.</p>
+<ul><li>São 2,2 GB para baixar e cerca de 3,2 GB no disco, em <strong>~/.local/share/polpa/nvidia</strong>.</li><li>Funciona no Linux, da GTX 900 em diante, com o driver 525 ou mais novo.</li><li>Depois de baixar, o Polpa testa a placa e só a liga se ela responder. Se ela falhar em um arquivo, o processador assume.</li><li><strong>Remover complemento</strong> apaga tudo e volta ao normal.</li></ul>
+<p>Se a placa não aparece na tela, instale o driver recomendado (no Linux Mint, em <strong>Gerenciador de Drivers</strong>), reinicie o computador e abra o Polpa de novo.</p>
+<p>O complemento não faz parte do Polpa e não é software livre. O download vem do PyPI, onde a NVIDIA e a Microsoft publicam essas bibliotecas, e do GitHub do docling.rs. Ao baixar, você aceita as licenças da NVIDIA para o <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> e para o <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a>.</p>
+
 <h3 id="a-tokens">Tokens poupados</h3>
 <p>Ao receber um PDF, o Claude lê o texto e também uma imagem de cada página. O Markdown dispensa a imagem, de cerca de 1.560 tokens. É essa a conta, uma estimativa por vez que você usa o texto no lugar do PDF.</p>
 <ul><li>Nos escaneados, o texto lido é descontado.</li><li>DOCX e EPUB não somam, porque já iriam só como texto.</li><li>No total de sempre, cada arquivo conta uma vez.</li></ul>
 <p>O valor em dinheiro usa o preço de entrada da API do Claude para o modelo escolhido, consultado em 30/12/2026. Em reais, vale o dólar do dia no Banco Central, ou o que você digitar. Quem assina o Claude não paga por token: a economia vira mais uso, não dinheiro.</p>
 
 <h3 id="a-privado">Privacidade</h3>
-<p>Nenhum documento sai do computador, e a conversão funciona sem internet. O Polpa só se conecta para consultar a cotação do dólar no Banco Central, sem enviar nada seu.</p>
+<p>Nenhum documento sai do computador, e a conversão funciona sem internet. O Polpa só se conecta para consultar a cotação do dólar no Banco Central, sem enviar nada seu, e para baixar o complemento NVIDIA, se você pedir.</p>
 <p>Ele guarda o nome, o tamanho e a quantidade de páginas dos arquivos convertidos, para o histórico. No Linux, isso fica em <strong>~/.local/share/polpa</strong>; apagar o arquivo <strong>historico_tokens.jsonl</strong> zera a soma.</p>
 
 <h3 id="a-problemas">Problemas comuns</h3>
@@ -46,6 +52,7 @@
 <tr><td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td><td>Microsoft</td><td>MIT</td></tr>
 <tr><td><a href="https://github.com/tauri-apps/tauri">Tauri</a>, a janela</td><td>Tauri Programme</td><td>MIT ou Apache 2.0</td></tr>
 <tr><td>Fontes Familjen Grotesk e Literata</td><td>Seus autores, citados na licença</td><td>SIL OFL 1.1</td></tr>
+<tr><td>Complemento NVIDIA, opcional e baixado à parte: <a href="https://docs.nvidia.com/cuda/eula/index.html">CUDA</a> e <a href="https://pypi.org/project/nvidia-cudnn-cu12/">cuDNN</a></td><td>NVIDIA</td><td>Licenças próprias da NVIDIA, não livres</td></tr>
 <tr><td>Demais bibliotecas em Rust</td><td>Citadas nos textos completos</td><td>MIT, Apache 2.0, BSD, MPL 2.0 e outras livres</td></tr></table>
 <p>Na licença do Polpa, qualquer pessoa pode usar, copiar, mudar e distribuir o programa, inclusive para vender, desde que mantenha os avisos de licença. Ele é oferecido sem garantia. A licença não dá direito de usar o nome Polpa e a logomarca como marca de outro produto.</p>
 <p>O Polpa só converte. Os direitos sobre os livros e documentos continuam sendo de seus autores.</p>
